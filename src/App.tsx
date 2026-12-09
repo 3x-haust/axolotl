@@ -71,7 +71,8 @@ export function App() {
 
 const Global = createGlobalStyle`
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  [id] { scroll-margin-top: 88px; }
   body {
     margin: 0;
     background: ${(p) => p.theme.page};
