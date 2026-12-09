@@ -3,12 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build && node server/link.mjs",
+    "dev": "node scripts/projects.mjs && vite",
+    "typecheck": "node scripts/projects.mjs && tsc --noEmit",
+    "build": "node scripts/projects.mjs && tsc --noEmit && vite build && node server/link.mjs",
     "preview": "vite preview",
     "start": "serve dist",
-    "assets": "node scripts/brand-assets.mjs"
+    "assets": "node scripts/brand-assets.mjs",
+    "projects": "node scripts/projects.mjs"
   },
   "dependencies": {
     "motion": "^15.0.2",

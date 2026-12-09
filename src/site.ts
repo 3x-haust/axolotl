@@ -1,11 +1,9 @@
+import type { ProjectManifest, Text } from "./kit/types";
+
 export const ORIGIN = "https://axolotl.zip";
 
-export type Text = [ko: string, en: string];
-
-export type ProjectId = "axolotl" | "presto";
-
-export type Project = {
-  id: ProjectId;
+export type Brand = {
+  id: string;
   name: string;
   icon: string;
   iconFallback: string;
@@ -15,7 +13,7 @@ export type Project = {
 
 export type Page = {
   path: string;
-  project: ProjectId;
+  brand: Brand;
   title: Text;
   description: Text;
   image: string;
@@ -23,23 +21,15 @@ export type Page = {
   schema: Record<string, unknown>;
 };
 
-export const projects: Record<ProjectId, Project> = {
-  axolotl: {
-    id: "axolotl",
-    name: "Axolotl",
-    icon: "/icons/axolotl.svg",
-    iconFallback: "/icons/axolotl-32.png",
-    touchIcon: "/icons/axolotl-180.png",
-    color: { light: "#f4f4f1", dark: "#0b0c0e" },
-  },
-  presto: {
-    id: "presto",
-    name: "Presto",
-    icon: "/icons/presto.svg",
-    iconFallback: "/icons/presto-32.png",
-    touchIcon: "/icons/presto-180.png",
-    color: { light: "#ffffff", dark: "#0b0c0e" },
-  },
+export const projectAsset = (id: string, file: string) => `/projects/${id}/${file}`;
+
+const axolotl: Brand = {
+  id: "axolotl",
+  name: "Axolotl",
+  icon: "/icons/axolotl.svg",
+  iconFallback: "/icons/axolotl-32.png",
+  touchIcon: "/icons/axolotl-180.png",
+  color: { light: "#f4f4f1", dark: "#0b0c0e" },
 };
 
 const organization = {
@@ -50,67 +40,53 @@ const organization = {
   logo: `${ORIGIN}/icons/axolotl-512.png`,
 };
 
-export const pages: Page[] = [
-  {
+export const mountPath = (mount: string, path: string) => (path ? `${mount}/${path}` : mount);
+
+export function createSite(manifests: ProjectManifest[]) {
+  const projects = [...manifests].sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name));
+  const home: Page = {
     path: "/",
-    project: "axolotl",
+    brand: axolotl,
     title: ["Axolotl · 아홀로틀", "Axolotl"],
     description: [
-      "아홀로틀은 매일 손이 가는 작은 프로그램을 만들어요. 첫 번째는 무료 오픈소스 비밀번호 관리자 Presto예요.",
-      "Axolotl makes small programs you reach for every day. The first one is Presto, a free, open source password manager.",
+      `아홀로틀은 매일 손이 가는 작은 프로그램을 만들어요.${projects.length ? ` 지금은 ${projects.map((p) => p.name).join(", ")}를 만들고 있어요.` : ""}`,
+      `Axolotl makes small programs you reach for every day.${projects.length ? ` Now building ${projects.map((p) => p.name).join(", ")}.` : ""}`,
     ],
     image: "/og/axolotl.png",
     imageAlt: ["아홀로틀 로고", "The Axolotl logo"],
     schema: { "@context": "https://schema.org", ...organization },
-  },
-  {
-    path: "/presto",
-    project: "presto",
-    title: ["Presto: 무료 오픈소스 비밀번호 관리자", "Presto: free, open source password manager"],
-    description: [
-      "무료 오픈소스 비밀번호 관리자예요. 로그인 칸을 누르면 채워 주고, 금고는 암호화해서 내 클라우드 폴더에 둬요.",
-      "A free, open source password manager. Tap a sign-in field and it fills it. Your vault stays encrypted in your own cloud folder.",
-    ],
-    image: "/og/presto.png",
-    imageAlt: ["Presto 앱 화면", "The Presto app"],
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "Presto",
-      applicationCategory: "SecurityApplication",
-      operatingSystem: "macOS, Windows, Linux, iOS, Android",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
-      license: "https://opensource.org/license/mit",
-      url: `${ORIGIN}/presto`,
-      publisher: organization,
-    },
-  },
-  {
-    path: "/presto/security",
-    project: "presto",
-    title: ["보안 설계 · Presto", "Security design · Presto"],
-    description: [
-      "Presto가 금고를 어떻게 잠그는지 적었어요. 키 설계, 암호 알고리즘, 클라우드와 에이전트가 볼 수 있는 것, 아직 안 된 것까지요.",
-      "How Presto locks your vault: the key design, the algorithms, what the cloud and AI agents can see, and what is not done yet.",
-    ],
-    image: "/og/presto-security.png",
-    imageAlt: ["Presto 보안 설계", "Presto security design"],
-    schema: {
-      "@context": "https://schema.org",
-      "@type": "TechArticle",
-      headline: "Presto 보안 설계",
-      url: `${ORIGIN}/presto/security`,
-      publisher: organization,
-    },
-  },
-];
-
-export const pageFor = (path: string) => pages.find((p) => p.path === path) ?? pages[0];
+  };
+  const pages: Page[] = [home];
+  for (const p of projects) {
+    const brand: Brand = {
+      id: p.id,
+      name: p.name,
+      icon: projectAsset(p.id, p.icon.svg),
+      iconFallback: projectAsset(p.id, p.icon.png32),
+      touchIcon: projectAsset(p.id, p.icon.touch),
+      color: p.color,
+    };
+    for (const page of p.pages) {
+      const path = mountPath(p.mount, page.path);
+      pages.push({
+        path,
+        brand,
+        title: page.title,
+        description: page.description,
+        image: projectAsset(p.id, page.image),
+        imageAlt: page.imageAlt,
+        schema: { "@context": "https://schema.org", ...page.schema, url: ORIGIN + path, publisher: organization },
+      });
+    }
+  }
+  const pageFor = (path: string) => pages.find((p) => p.path === path) ?? home;
+  return { projects, pages, pageFor };
+}
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 export function headFor(page: Page, lang: 0 | 1 = 0) {
-  const project = projects[page.project];
+  const { brand } = page;
   const url = ORIGIN + page.path;
   const title = esc(page.title[lang]);
   const description = esc(page.description[lang]);
@@ -119,13 +95,13 @@ export function headFor(page: Page, lang: 0 | 1 = 0) {
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,
     `<link rel="canonical" href="${url}">`,
-    `<link rel="icon" href="${project.icon}" type="image/svg+xml">`,
-    `<link rel="icon" href="${project.iconFallback}" type="image/png" sizes="32x32">`,
-    `<link rel="apple-touch-icon" href="${project.touchIcon}">`,
-    `<meta name="theme-color" content="${project.color.light}" media="(prefers-color-scheme: light)">`,
-    `<meta name="theme-color" content="${project.color.dark}" media="(prefers-color-scheme: dark)">`,
+    `<link rel="icon" href="${brand.icon}" type="image/svg+xml">`,
+    `<link rel="icon" href="${brand.iconFallback}" type="image/png" sizes="32x32">`,
+    `<link rel="apple-touch-icon" href="${brand.touchIcon}">`,
+    `<meta name="theme-color" content="${brand.color.light}" media="(prefers-color-scheme: light)">`,
+    `<meta name="theme-color" content="${brand.color.dark}" media="(prefers-color-scheme: dark)">`,
     `<meta property="og:type" content="website">`,
-    `<meta property="og:site_name" content="${project.name}">`,
+    `<meta property="og:site_name" content="${brand.name}">`,
     `<meta property="og:locale" content="${lang ? "en_US" : "ko_KR"}">`,
     `<meta property="og:locale:alternate" content="${lang ? "ko_KR" : "en_US"}">`,
     `<meta property="og:url" content="${url}">`,

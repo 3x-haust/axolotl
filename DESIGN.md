@@ -1,6 +1,6 @@
 # Design system
 
-The site holds the company page and one page set per project. Design values live in `src/design/`, in two layers.
+The site holds the company page and mounts one page set per product. The foundation is shared by all; each product adds its own tokens on top.
 
 ## 1. Shared foundation: `src/design/foundation.ts`
 
@@ -21,50 +21,64 @@ Motion rules:
 - Keep it short and soft: move 12–24px over 0.45–0.9s, and play it once.
 - Honour reduced motion. The app wraps everything in `MotionConfig reducedMotion="user"`.
 
-## 2. One set per project
+## 2. Projects plug in
 
-| Project | File | How it is used |
-| --- | --- | --- |
-| Axolotl | `src/design/axolotl.ts` | `light` / `dark` objects, given to styled-components `ThemeProvider` (`p.theme.ink`, ...) |
-| Presto | `src/design/presto.ts` | `prestoLight` / `prestoDark` turned into CSS variables (`var(--ink)`, ...) on the Presto root |
+Each product keeps its web pages in its own repo. This site pulls them in at build time and mounts them. To add a project you change no component here: you add one line to `projects.json`.
 
-A project set owns its page colours, panels, buttons, gradients and its own extra tokens.
+```json
+[{ "id": "presto", "repo": "3x-haust/presto", "dir": "site", "ref": "main" }]
+```
 
-Light and dark must both work. The scheme comes from the user's choice in `usePrefs`, read through `useTheme().scheme`, not from the media query.
+`scripts/projects.mjs` (run by `dev` and `build`) fills `projects/<id>`:
+- If the repo sits next to this one (for example `~/Personal/presto/site`), it links that folder, so local edits show up live.
+- Otherwise it does a shallow, sparse clone of `repo@ref`, which is what the deploy server does.
+- `PROJECTS_REMOTE=1` forces the clone. `PROJECT_<ID>_DIR` points one project at any folder.
 
-Common names to reuse:
-- `page` and `panel` for backgrounds.
-- `ink`, `ink-2` and `ink-3` for text, strong to faint.
-- `line` for hairlines.
+A project folder must contain:
+
+| Path | What |
+| --- | --- |
+| `project.json` | `id`, `name`, `mount` (for example `/presto`), `color`, `icon`, `card` (the company-page card), `links` (footer), `pages` (path, title, description, image, imageAlt, schema; ko/en) |
+| `src/index.tsx` | `export const routes: ProjectRoutes`, a map from the path under the mount (`""` is the first page) to a component |
+| `public/` | Static files, served at `/projects/<id>/` (icons, share images, card shots) |
+
+From that alone, the site does the rest:
+- the route, loaded lazily as its own chunk;
+- per-page HTML with title, description, share image, tab icon and JSON-LD;
+- the sitemap entry;
+- the card under 「만드는 것」;
+- the footer links.
+
+Project code imports shared pieces only from `@axolotl/kit` (`src/kit/`). That is the whole interface:
+- `Link`, `useRoute`;
+- `usePrefs` (language, colour mode);
+- the foundation tokens and motion presets;
+- the `ProjectManifest` and `ProjectRoutes` types.
+
+React, styled-components and motion come from this site. Each project keeps its own design tokens in its repo (Presto: `site/src/design.ts`), built on the foundation. It must follow the user's colour choice (`useTheme().scheme`), not the media query.
+
+## 3. Company tokens: `src/design/axolotl.ts`
+
+`light` and `dark` objects for the company page, given to styled-components `ThemeProvider` (`p.theme.ink`, ...). Common names to reuse in every project:
+- `page` and `panel` for backgrounds;
+- `ink`, `ink-2` and `ink-3` for text;
+- `line` for hairlines;
 - `ok` for good status.
 
 Avoid:
-- coloured side bars or thick coloured top borders on cards. Use dots or background tone.
+- coloured side bars or thick coloured top borders on cards. Use dots or background tone;
 - AI-sounding copy. Write short, plain sentences with concrete examples.
 
-## 3. Pages, icons and link previews: `src/site.ts`
+## 4. Head, icons and link previews
 
-- `projects`: the name, tab icon, touch icon and theme colour for each project.
-- `pages`: the path, title and description (ko and en), share image and structured data for each page.
-
-At build time, `vite.config.ts` uses this to:
-- write `dist/<path>/index.html` with that page's own head, so link previews work without JavaScript;
-- write `sitemap.xml` and `robots.txt`.
-
-When you move between pages in the browser, `src/head.ts` updates the title, tab icon and meta tags.
-
-## Adding a project
-
-1. Add its tokens in `src/design/<id>.ts`.
-2. Add its components in `src/<id>/`. Load it lazily in `App.tsx`, like Presto.
-3. Add the project and its pages in `src/site.ts`, and add the route in `App.tsx`.
-4. Add its icons and share image in `scripts/brand-assets.mjs`, then run `npm run assets`. This writes `public/icons` and `public/og`.
-5. Add a card for it on the company page (`src/components/Work.tsx`).
+`src/site.ts` turns the company page and every project manifest into a page list. At build time, `vite.config.ts` writes `dist/<path>/index.html` with that page's own head, copies each project's `public/` to `dist/projects/<id>/`, and writes `sitemap.xml` and `robots.txt`. In the browser, `src/head.ts` swaps the title, icon and meta tags when you move between pages. Company icons and share images come from `npm run assets` (`scripts/brand-assets.mjs`).
 
 ## Serving
 
-The deploy platform starts the site with `npx serve -s dist`. A plain `serve -s` sends every path to the root page. So `server/` puts a small local `serve` command in its place that:
+The deploy platform starts the site with `serve -s dist`, which would send every path to the root page. `server/link.mjs` (run after the build) swaps in `server/serve.mjs`, which:
 - serves `dist/<path>/index.html` for each path;
-- compresses text files with brotli or gzip;
+- compresses text with brotli or gzip;
 - caches `/assets` for a year;
 - returns 404 for unknown paths.
+
+A change pushed to a project repo goes live on the next deploy of this site.

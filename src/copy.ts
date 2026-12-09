@@ -8,9 +8,6 @@ const ko = {
   },
   work: {
     label: "만드는 것",
-    line: "무료 오픈소스 비밀번호 관리자예요.",
-    lineRest: "로그인 칸을 누르면 채워 주고, 금고는 내 클라우드 폴더에 둬요.",
-    status: "개발 중",
     more: "자세히 보기",
     nextLabel: "다음",
     next: "다음 것도 만들고 있어요. 나오면 여기 올릴게요.",
@@ -29,7 +26,6 @@ const ko = {
     ["시작", "2026년 11월"],
     ["곳", "대한민국"],
   ] as [string, string][],
-  foot: { security: "Presto 보안" },
   mode: { system: "시스템", light: "밝게", dark: "어둡게" },
 };
 
@@ -41,9 +37,6 @@ const en: typeof ko = {
   },
   work: {
     label: "What we make",
-    line: "A free, open source password manager.",
-    lineRest: "Tap a sign-in field and it fills it. Your vault stays in your own cloud folder.",
-    status: "In development",
     more: "Learn more",
     nextLabel: "Next",
     next: "We're building the next one. It will show up here.",
@@ -62,7 +55,6 @@ const en: typeof ko = {
     ["Since", "November 2026"],
     ["Based in", "South Korea"],
   ],
-  foot: { security: "Presto security" },
   mode: { system: "System", light: "Light", dark: "Dark" },
 };
 

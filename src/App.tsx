@@ -1,5 +1,5 @@
 import { MotionConfig, motion } from "motion/react";
-import { Suspense, lazy, useEffect, useSyncExternalStore } from "react";
+import { Suspense, useEffect, useSyncExternalStore } from "react";
 import styled, { ThemeProvider, createGlobalStyle } from "styled-components";
 
 import { Footer } from "./components/Footer";
@@ -9,13 +9,12 @@ import { Ways } from "./components/Ways";
 import { Work } from "./components/Work";
 import { trackClicks, trackPage } from "./analytics";
 import { useHead } from "./head";
+import { projectAt } from "./projects";
+import { ProjectView } from "./ProjectView";
 import { useRoute } from "./router";
 import { usePrefs } from "./store";
 import { dark, light } from "./design/axolotl";
 import { motionPresets } from "./design/foundation";
-
-const PrestoHome = lazy(() => import("./presto").then((m) => ({ default: m.PrestoHome })));
-const PrestoSecurity = lazy(() => import("./presto").then((m) => ({ default: m.PrestoSecurity })));
 
 const query = window.matchMedia("(prefers-color-scheme: dark)");
 const subscribe = (cb: () => void) => {
@@ -34,6 +33,7 @@ export function App() {
   const lang = usePrefs((s) => s.lang);
   const theme = scheme === "dark" ? dark : light;
   const path = useRoute((s) => s.path);
+  const project = projectAt(path);
   useHead(path, lang);
   useEffect(() => trackClicks(), []);
   useEffect(() => trackPage(path), [path]);
@@ -49,10 +49,8 @@ export function App() {
         <Global />
         <Suspense fallback={null}>
         <motion.div key={path} {...motionPresets.page}>
-        {path === "/presto" ? (
-          <PrestoHome />
-        ) : path === "/presto/security" ? (
-          <PrestoSecurity />
+        {project ? (
+          <ProjectView project={project} path={path} />
         ) : (
           <>
             <Header />

@@ -3,6 +3,7 @@ import styled from "styled-components";
 
 import lockupBlack from "../assets/lockup-black.png";
 import lockupWhite from "../assets/lockup-white.png";
+import { projects } from "../projects";
 import { Link } from "../router";
 import { usePrefs } from "../store";
 import { Pill, useCopy, usePick } from "./ui";
@@ -27,7 +28,11 @@ export function Header() {
         <Toggle type="button" onClick={cycleMode} aria-label={t.mode[mode]} title={t.mode[mode]}>
           <ModeIcon mode={mode} />
         </Toggle>
-        <Pill as={Link} href="/presto">Presto</Pill>
+        {projects[0] && (
+          <Pill as={Link} href={projects[0].mount}>
+            {projects[0].name}
+          </Pill>
+        )}
       </Nav>
     </Bar>
   );

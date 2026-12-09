@@ -2,45 +2,24 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import styled from "styled-components";
 
-import appDark from "../assets/app-dark-ko.webp";
-import appLight from "../assets/app-light-ko.webp";
-import prestoIcon from "../assets/presto-icon.svg";
+import type { ProjectManifest } from "../kit/types";
+import { projectAsset, projects } from "../projects";
 import { Link } from "../router";
+import { usePrefs } from "../store";
 import { Label, Pill, Reveal, useCopy, usePick } from "./ui";
 
 const MotionLink = motion.create(Link);
 
 export function Work() {
   const t = useCopy();
-  const pick = usePick();
-  const card = useRef<HTMLAnchorElement>(null);
-  const { scrollYProgress } = useScroll({ target: card, offset: ["start end", "end start"] });
-  const shotY = useTransform(scrollYProgress, [0, 1], [60, -40]);
-
   return (
     <Section id="work" aria-labelledby="work-title">
       <Label id="work-title">{t.work.label}</Label>
-      <Reveal>
-        <Card ref={card} href="/presto" whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 300, damping: 26 }}>
-          <Text>
-            <App>
-              <img src={prestoIcon} width={695} height={799} alt="" />
-            </App>
-            <Name>Presto</Name>
-            <Line>
-              <span>{t.work.line}</span> {t.work.lineRest}
-            </Line>
-            <Status>
-              <i />
-              {t.work.status}
-            </Status>
-            <Go as="span">{t.work.more}</Go>
-          </Text>
-          <Shot aria-hidden="true">
-            <motion.img src={pick(appLight, appDark)} width={1080} height={700} alt="" style={{ y: shotY }} />
-          </Shot>
-        </Card>
-      </Reveal>
+      {projects.map((p, i) => (
+        <Reveal key={p.id} delay={i * 0.06}>
+          <ProjectCard project={p} />
+        </Reveal>
+      ))}
       <Reveal delay={0.1}>
         <Next>
           <Label as="p">{t.work.nextLabel}</Label>
@@ -48,6 +27,45 @@ export function Work() {
         </Next>
       </Reveal>
     </Section>
+  );
+}
+
+function ProjectCard({ project: p }: { project: ProjectManifest }) {
+  const t = useCopy();
+  const pick = usePick();
+  const i = usePrefs((s) => (s.lang === "ko" ? 0 : 1));
+  const card = useRef<HTMLAnchorElement>(null);
+  const { scrollYProgress } = useScroll({ target: card, offset: ["start end", "end start"] });
+  const shotY = useTransform(scrollYProgress, [0, 1], [60, -40]);
+  const { shot } = p.card;
+  return (
+    <Card ref={card} href={p.mount} whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 300, damping: 26 }}>
+      <Text>
+        <App>
+          <img src={projectAsset(p.id, p.icon.svg)} alt="" />
+        </App>
+        <Name>{p.name}</Name>
+        <Line>
+          <span>{p.card.line[i]}</span> {p.card.rest[i]}
+        </Line>
+        <Status>
+          <i />
+          {p.card.status[i]}
+        </Status>
+        <Go as="span">{t.work.more}</Go>
+      </Text>
+      <Shot aria-hidden="true">
+        <motion.img
+          src={projectAsset(p.id, pick(shot.light, shot.dark))}
+          width={shot.width}
+          height={shot.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          style={{ y: shotY }}
+        />
+      </Shot>
+    </Card>
   );
 }
 

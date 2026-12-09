@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
-import { ORIGIN, pageFor, projects } from "./site";
+import { site } from "./projects";
+import { ORIGIN } from "./site";
 import type { Lang } from "./store";
 
 function tag<T extends HTMLElement>(selector: string, make: () => T) {
@@ -30,8 +31,8 @@ function link(selector: string, rel: string, href: string) {
 
 export function useHead(path: string, lang: Lang) {
   useEffect(() => {
-    const page = pageFor(path);
-    const project = projects[page.project];
+    const page = site.pageFor(path);
+    const { brand } = page;
     const i = lang === "ko" ? 0 : 1;
     document.title = page.title[i];
     meta("name", "description", page.description[i]);
@@ -39,13 +40,13 @@ export function useHead(path: string, lang: Lang) {
     meta("property", "og:description", page.description[i]);
     meta("property", "og:url", ORIGIN + page.path);
     meta("property", "og:image", ORIGIN + page.image);
-    meta("property", "og:site_name", project.name);
+    meta("property", "og:site_name", brand.name);
     link('link[rel="canonical"]', "canonical", ORIGIN + page.path);
-    link('link[rel="icon"][type="image/svg+xml"]', "icon", project.icon);
-    link('link[rel="icon"][type="image/png"]', "icon", project.iconFallback);
-    link('link[rel="apple-touch-icon"]', "apple-touch-icon", project.touchIcon);
+    link('link[rel="icon"][type="image/svg+xml"]', "icon", brand.icon);
+    link('link[rel="icon"][type="image/png"]', "icon", brand.iconFallback);
+    link('link[rel="apple-touch-icon"]', "apple-touch-icon", brand.touchIcon);
     document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
-      m.content = m.media.includes("dark") ? project.color.dark : project.color.light;
+      m.content = m.media.includes("dark") ? brand.color.dark : brand.color.light;
     });
   }, [path, lang]);
 }
