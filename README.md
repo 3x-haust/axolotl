@@ -9,3 +9,7 @@ Stack: React, TypeScript, styled-components, zustand and motion, built with Vite
 - `npm run assets`: redraws the company tab icons and share image into `public/`.
 
 To add a product, see `DESIGN.md`.
+
+## Changes
+
+Every change goes on a branch named for the feature (`feat/…`, `fix/…`), then a pull request, squash-merged into `main`. Commit messages and PR titles follow [Conventional Commits](https://www.conventionalcommits.org) (`feat(footer): …`, `fix: …`, `chore: …`). The only direct push to `main` is the bot commit that pins a project version (`chore(presto): update web to …`).
