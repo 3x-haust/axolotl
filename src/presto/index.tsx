@@ -1,7 +1,2 @@
-export function PrestoHome() {
-  return <main style={{ padding: 40 }}>Presto</main>;
-}
-
-export function PrestoSecurity() {
-  return <main style={{ padding: 40 }}>Presto security</main>;
-}
+export { PrestoHome } from "./Home";
+export { PrestoSecurity } from "./Security";
