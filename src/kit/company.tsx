@@ -138,6 +138,10 @@ const Panel = styled.div`
     padding: 32px 24px 28px;
     border-radius: 26px;
   }
+  @media (max-width: 640px) {
+    padding: 28px 20px 24px;
+    border-radius: 24px;
+  }
 `;
 
 const Top = styled.div`
@@ -201,6 +205,15 @@ const Nav = styled.nav`
   && a:hover,
   && button:hover {
     background: ${tint(11)};
+  }
+  @media (max-width: 640px) {
+    gap: 6px;
+    && a,
+    && button {
+      height: 36px;
+      padding: 0 13px;
+      font-size: 13px;
+    }
   }
 `;
 
@@ -301,6 +314,9 @@ const LegalText = styled.div`
     opacity: 0.62;
   }
   && a {
+    display: inline-block;
+    margin: -6px 0;
+    padding: 6px 0;
     color: inherit;
     text-decoration: none;
   }

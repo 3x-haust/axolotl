@@ -3,7 +3,7 @@ export type Scheme = "light" | "dark";
 export const fonts = {
   text: `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Pretendard", "Segoe UI", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif`,
   display: `-apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Pretendard", "Segoe UI", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif`,
-  mono: `ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace`,
+  mono: `ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", monospace`,
 };
 
 export const radius = { sm: 8, md: 14, lg: 20, xl: 28, pill: 999 };
