@@ -5,7 +5,10 @@ import styled from "styled-components";
 import appDark from "../assets/app-dark-ko.webp";
 import appLight from "../assets/app-light-ko.webp";
 import prestoIcon from "../assets/presto-icon.svg";
+import { Link } from "../router";
 import { Label, Pill, Reveal, useCopy, usePick } from "./ui";
+
+const MotionLink = motion.create(Link);
 
 export function Work() {
   const t = useCopy();
@@ -18,7 +21,7 @@ export function Work() {
     <Section id="work" aria-labelledby="work-title">
       <Label id="work-title">{t.work.label}</Label>
       <Reveal>
-        <Card ref={card} href="presto/" whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 300, damping: 26 }}>
+        <Card ref={card} href="/presto" whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 300, damping: 26 }}>
           <Text>
             <App>
               <img src={prestoIcon} width={695} height={799} alt="" />
@@ -54,7 +57,7 @@ const Section = styled.section`
   padding-bottom: 120px;
 `;
 
-const Card = styled(motion.a)`
+const Card = styled(MotionLink)`
   display: grid;
   grid-template-columns: minmax(300px, 0.75fr) minmax(0, 1.25fr);
   min-height: 560px;

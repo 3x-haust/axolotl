@@ -2,6 +2,7 @@ import styled from "styled-components";
 
 import logoBlack from "../assets/logotype-black.png";
 import logoWhite from "../assets/logotype-white.png";
+import { Link } from "../router";
 import { useCopy, usePick } from "./ui";
 
 export function Footer() {
@@ -12,8 +13,8 @@ export function Footer() {
       <Logo src={pick(logoBlack, logoWhite)} width={1256} height={314} alt="Axolotl" />
       <Rule aria-hidden="true" />
       <Links>
-        <a href="presto/">Presto</a>
-        <a href="presto/security.html">{t.foot.security}</a>
+        <Link href="/presto">Presto</Link>
+        <Link href="/presto/security">{t.foot.security}</Link>
         <span>© 2026 Axolotl</span>
       </Links>
     </Foot>

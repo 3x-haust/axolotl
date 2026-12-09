@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion } from "motion/react";
 import styled from "styled-components";
 
 import symbolBlack from "../assets/symbol-black.png";
@@ -8,9 +8,6 @@ import { useCopy, usePick } from "./ui";
 export function Intro() {
   const t = useCopy();
   const pick = usePick();
-  const { scrollY } = useScroll();
-  const rotate = useTransform(scrollY, [0, 800], [-8, 14]);
-  const y = useTransform(scrollY, [0, 800], [0, 120]);
 
   return (
     <Section>
@@ -27,10 +24,9 @@ export function Intro() {
         height={509}
         alt=""
         aria-hidden="true"
-        style={{ rotate, y }}
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 0.07, scale: 1 }}
-        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.07 }}
+        transition={{ duration: 1.2, ease: "easeOut" }}
       />
     </Section>
   );
@@ -69,6 +65,7 @@ const Mark = styled(motion.img)`
   right: -2%;
   top: 4%;
   width: min(46vw, 560px);
+  transform: rotate(-8deg);
   pointer-events: none;
   @media (max-width: 900px) {
     width: 70vw;

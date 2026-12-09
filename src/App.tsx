@@ -7,6 +7,8 @@ import { Header } from "./components/Header";
 import { Intro } from "./components/Intro";
 import { Ways } from "./components/Ways";
 import { Work } from "./components/Work";
+import { PrestoHome, PrestoSecurity } from "./presto";
+import { useRoute } from "./router";
 import { usePrefs } from "./store";
 import { dark, light } from "./theme";
 
@@ -26,6 +28,7 @@ export function App() {
   const scheme = useScheme();
   const lang = usePrefs((s) => s.lang);
   const theme = scheme === "dark" ? dark : light;
+  const path = useRoute((s) => s.path);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -36,13 +39,21 @@ export function App() {
     <ThemeProvider theme={theme}>
       <MotionConfig reducedMotion="user">
         <Global />
-        <Header />
-        <Main>
-          <Intro />
-          <Work />
-          <Ways />
-        </Main>
-        <Footer />
+        {path === "/presto" ? (
+          <PrestoHome />
+        ) : path === "/presto/security" ? (
+          <PrestoSecurity />
+        ) : (
+          <>
+            <Header />
+            <Main>
+              <Intro />
+              <Work />
+              <Ways />
+            </Main>
+            <Footer />
+          </>
+        )}
       </MotionConfig>
     </ThemeProvider>
   );

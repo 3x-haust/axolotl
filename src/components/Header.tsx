@@ -2,6 +2,7 @@ import styled from "styled-components";
 
 import lockupBlack from "../assets/lockup-black.png";
 import lockupWhite from "../assets/lockup-white.png";
+import { Link } from "../router";
 import { usePrefs } from "../store";
 import { Pill, useCopy, usePick } from "./ui";
 
@@ -12,19 +13,19 @@ export function Header() {
 
   return (
     <Bar>
-      <a href="./" aria-label="Axolotl">
+      <Link href="/" aria-label="Axolotl">
         <Logo src={pick(lockupBlack, lockupWhite)} width={1856} height={508} alt="Axolotl" />
-      </a>
+      </Link>
       <Nav>
-        <Link href="#work">{t.nav.work}</Link>
-        <Link href="#about">{t.nav.about}</Link>
+        <NavLink href="#work">{t.nav.work}</NavLink>
+        <NavLink href="#about">{t.nav.about}</NavLink>
         <Toggle type="button" onClick={() => setLang(lang === "ko" ? "en" : "ko")}>
           {lang === "ko" ? "EN" : "한국어"}
         </Toggle>
         <Toggle type="button" onClick={cycleMode} aria-label={t.mode[mode]} title={t.mode[mode]}>
           <ModeIcon mode={mode} />
         </Toggle>
-        <Pill href="presto/">Presto</Pill>
+        <Pill as={Link} href="/presto">Presto</Pill>
       </Nav>
     </Bar>
   );
@@ -83,7 +84,7 @@ const Nav = styled.nav`
   }
 `;
 
-const Link = styled.a`
+const NavLink = styled(Link)`
   padding: 6px 12px;
   border-radius: 999px;
   color: ${(p) => p.theme.ink2};
