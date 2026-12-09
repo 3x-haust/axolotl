@@ -72,8 +72,8 @@ export function PrestoLayout({ page, children }: { page: PageName; children: Rea
         </nav>
         <p className="foot-note">
           {L(
-            "MIT 라이선스. 이 사이트가 Presto의 유일한 서버예요. 쿠키, 추적, 외부 글꼴이 없어요.",
-            "MIT licensed. This site is Presto's only server. No cookies, trackers or outside fonts.",
+            "MIT 라이선스. 이 사이트는 쿠키와 외부 글꼴을 쓰지 않아요. 방문 수와 다운로드 버튼 누른 수만 PostHog로 익명으로 세요. 앱은 아무것도 보내지 않아요.",
+            "MIT licensed. This site uses no cookies or outside fonts. It counts visits and download clicks anonymously with PostHog. The app sends nothing.",
           )}{" "}
           <Link className="foot-made" href="/">
             {L("아홀로틀이 만들어요", "Made by Axolotl")}

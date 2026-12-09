@@ -7,6 +7,7 @@ import { Header } from "./components/Header";
 import { Intro } from "./components/Intro";
 import { Ways } from "./components/Ways";
 import { Work } from "./components/Work";
+import { trackClicks, trackPage } from "./analytics";
 import { useHead } from "./head";
 import { useRoute } from "./router";
 import { usePrefs } from "./store";
@@ -34,6 +35,8 @@ export function App() {
   const theme = scheme === "dark" ? dark : light;
   const path = useRoute((s) => s.path);
   useHead(path, lang);
+  useEffect(() => trackClicks(), []);
+  useEffect(() => trackPage(path), [path]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
