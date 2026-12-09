@@ -7,10 +7,19 @@ let client: Promise<PostHog | null> | null = null;
 
 const enabled = () => import.meta.env.PROD && location.hostname === "axolotl.zip" && navigator.doNotTrack !== "1";
 
+let wake = () => {};
+const ready = new Promise<void>((resolve) => {
+  wake = resolve;
+  const later = () =>
+    "requestIdleCallback" in window ? requestIdleCallback(() => resolve(), { timeout: 4000 }) : setTimeout(resolve, 1500);
+  if (document.readyState === "complete") later();
+  else addEventListener("load", later, { once: true });
+});
+
 function load() {
   if (!client) {
     client = enabled()
-      ? import("posthog-js").then(({ default: posthog }) => {
+      ? ready.then(() => import("posthog-js")).then(({ default: posthog }) => {
           posthog.init(KEY, {
             api_host: HOST,
             cookieless_mode: "always",
@@ -46,6 +55,7 @@ export function trackClicks() {
     (e) => {
       const a = (e.target as Element | null)?.closest?.("a");
       if (!a) return;
+      wake();
       const href = a.getAttribute("href") || "";
       const label = a.textContent?.trim().slice(0, 40);
       if (/security\/advisories\/new/.test(href)) track("security_report_click", { label });
