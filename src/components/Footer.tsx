@@ -1,15 +1,17 @@
+import { motion } from "motion/react";
 import styled from "styled-components";
 
 import logoBlack from "../assets/logotype-black.png";
 import logoWhite from "../assets/logotype-white.png";
 import { Link } from "../router";
 import { useCopy, usePick } from "./ui";
+import { ease } from "../design/foundation";
 
 export function Footer() {
   const t = useCopy();
   const pick = usePick();
   return (
-    <Foot>
+    <Foot initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: ease }}>
       <Logo src={pick(logoBlack, logoWhite)} width={1256} height={314} alt="Axolotl" />
       <Rule aria-hidden="true" />
       <Links>
@@ -21,7 +23,7 @@ export function Footer() {
   );
 }
 
-const Foot = styled.footer`
+const Foot = styled(motion.footer)`
   display: flex;
   align-items: center;
   gap: 24px;

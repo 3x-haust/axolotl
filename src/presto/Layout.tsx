@@ -2,58 +2,14 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { useEffect, useState, type FocusEvent, type ReactNode } from "react";
 import styled, { createGlobalStyle, useTheme } from "styled-components";
 
+import { fonts } from "../design/foundation";
+import { presto, prestoCss } from "../design/presto";
 import { Link, useRoute } from "../router";
 import { usePrefs } from "../store";
 import { GITHUB, Wordmark, useL, useLang } from "./graphics";
 
 export type PageName = "home" | "security";
 
-const FONT = `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Pretendard", "Segoe UI", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif`;
-const DISPLAY = `-apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Pretendard", "Segoe UI", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif`;
-const MONO = `ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace`;
-
-const PAGE = { light: "#ffffff", dark: "#0b0c0e" };
-const INK = { light: "#15171c", dark: "#ececef" };
-
-const titles: Record<PageName, [string, string]> = {
-  home: ["Presto: 무료 오픈소스 비밀번호 관리자", "Presto: free, open source password manager"],
-  security: ["보안 설계 · Presto", "Security design · Presto"],
-};
-
-const descriptions: Record<PageName, [string, string]> = {
-  home: [
-    "무료 오픈소스 비밀번호 관리자. 어디서나 자동 입력하고, 서버나 계정 없이 내 클라우드 폴더에 종단간 암호화해 저장해요.",
-    "A free, open source password manager. Autofill everywhere, no server, no account: your vault sits end-to-end encrypted in your own cloud folder.",
-  ],
-  security: [
-    "Presto의 키 설계, 암호 알고리즘, 클라우드와 에이전트가 볼 수 있는 것과 없는 것, 아직 안 된 것.",
-    "Presto's key design, the algorithms it uses, what the cloud and AI agents can and cannot see, and what is not done yet.",
-  ],
-};
-
-function useDocumentMeta(page: PageName) {
-  const L = useL();
-  const title = L(...titles[page]);
-  const description = L(...descriptions[page]);
-  useEffect(() => {
-    const before = document.title;
-    let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const created = !meta;
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "description";
-      document.head.append(meta);
-    }
-    const beforeDescription = meta.content;
-    document.title = title;
-    meta.content = description;
-    return () => {
-      document.title = before;
-      if (created) meta.remove();
-      else meta.content = beforeDescription;
-    };
-  }, [title, description]);
-}
 
 function useInitialHash() {
   useEffect(() => {
@@ -69,7 +25,6 @@ export function PrestoLayout({ page, children }: { page: PageName; children: Rea
   const setLang = usePrefs((s) => s.setLang);
   const other = lang === "ko" ? "en" : "ko";
   const home = page === "home";
-  useDocumentMeta(page);
   useInitialHash();
 
   return (
@@ -156,9 +111,9 @@ function Top({ home, children }: { home: boolean; children: ReactNode }) {
 const PageStyle = createGlobalStyle<{ $scheme: "light" | "dark"; $lang: "ko" | "en" }>`
   html, body { overflow-x: clip; }
   html body {
-    background: ${(p) => PAGE[p.$scheme]};
-    color: ${(p) => INK[p.$scheme]};
-    font: 16px/1.55 ${FONT};
+    background: ${(p) => presto[p.$scheme].page};
+    color: ${(p) => presto[p.$scheme].ink};
+    font: 16px/1.55 ${fonts.text};
     text-rendering: optimizeLegibility;
     word-break: ${(p) => (p.$lang === "ko" ? "keep-all" : "normal")};
     overflow-wrap: ${(p) => (p.$lang === "ko" ? "anywhere" : "normal")};
@@ -166,50 +121,7 @@ const PageStyle = createGlobalStyle<{ $scheme: "light" | "dark"; $lang: "ko" | "
 `;
 
 const Root = styled.div`
-  --page: ${PAGE.light};
-  --panel: #f2f3f1;
-  --sunk: #ffffff;
-  --surface: #ffffff;
-  --ink: ${INK.light};
-  --ink-2: #61656d;
-  --ink-3: #9a9da4;
-  --line: rgb(20 24 40 / 0.09);
-  --btn: #e4e6e3;
-  --btn-hover: #d9dcd8;
-  --ok: #1f9d5c;
-  --green: #2fc976;
-  --brand: linear-gradient(135deg, #11998e, #38ef7d 60%, #b8f1cc);
-  --hero: radial-gradient(60% 90% at 100% 0%, #dcd5f7 0%, transparent 60%), radial-gradient(70% 100% at 75% 100%, #c8eedb 0%, transparent 62%), radial-gradient(60% 80% at 45% 20%, #d3eef1 0%, transparent 60%), #f2f3f1;
-  --stage: radial-gradient(120% 90% at 0% 0%, #cfe9f0 0%, transparent 60%), radial-gradient(110% 90% at 100% 100%, #d9d3f6 0%, transparent 62%), linear-gradient(160deg, #d3f1de, #c6e6e9 50%, #d7d2f4);
-  --stage-2: radial-gradient(100% 80% at 100% 0%, #e7defa 0%, transparent 60%), linear-gradient(200deg, #d9f3e3, #cfe8ea 55%, #f0e6d6);
-  --tile: linear-gradient(180deg, #ffffff, #eef2ef);
-  --tile-edge: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 1px rgb(16 21 19 / 0.06);
-  --win-edge: rgb(0 0 0 / 0.12);
-  --font: ${FONT};
-  --display: ${DISPLAY};
-  --mono: ${MONO};
-  --r: 28px;
-  --gap: 12px;
-
-  &[data-scheme="dark"] {
-    --page: ${PAGE.dark};
-    --panel: #151618;
-    --sunk: #1b1c1f;
-    --surface: #1c1d20;
-    --ink: ${INK.dark};
-    --ink-2: #94969d;
-    --ink-3: #6a6c73;
-    --line: rgb(255 255 255 / 0.08);
-    --btn: #24262a;
-    --btn-hover: #2c2e33;
-    --ok: #6fe398;
-    --hero: radial-gradient(60% 90% at 100% 0%, rgb(126 110 214 / 0.28) 0%, transparent 60%), radial-gradient(70% 100% at 75% 100%, rgb(47 201 118 / 0.2) 0%, transparent 62%), radial-gradient(60% 80% at 45% 20%, rgb(84 170 186 / 0.2) 0%, transparent 60%), #151618;
-    --stage: radial-gradient(120% 90% at 0% 0%, rgb(84 170 186 / 0.35) 0%, transparent 60%), radial-gradient(110% 90% at 100% 100%, rgb(126 110 214 / 0.32) 0%, transparent 62%), linear-gradient(160deg, #11261c, #0f2226 50%, #1b1730);
-    --stage-2: radial-gradient(100% 80% at 100% 0%, rgb(126 110 214 / 0.3) 0%, transparent 60%), linear-gradient(200deg, #12271c, #10222a 55%, #241d14);
-    --tile: linear-gradient(180deg, #19201d, #0f1412);
-    --tile-edge: inset 0 1px 0 rgb(255 255 255 / 0.08), inset 0 0 0 1px rgb(255 255 255 / 0.06);
-    --win-edge: rgb(255 255 255 / 0.1);
-  }
+  ${prestoCss}
 
   color: var(--ink);
   font: 16px/1.55 var(--font);

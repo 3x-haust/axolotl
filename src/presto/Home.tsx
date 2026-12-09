@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import styled from "styled-components";
 
 import { Link } from "../router";
@@ -5,6 +6,9 @@ import { AppIcon, Brand, GITHUB, Icon, Mark, Shot, Wordmark, useL } from "./grap
 import type { BrandName } from "./brands";
 import type { GlyphName } from "./glyphs";
 import { PrestoLayout } from "./Layout";
+import { ease, motionPresets } from "../design/foundation";
+
+const { rise, enter, item } = motionPresets;
 
 function DownIcon() {
   return (
@@ -51,13 +55,13 @@ function HeroSection() {
   const L = useL();
   return (
     <Hero className="hero" aria-labelledby="hero-title">
-      <div className="panel hero-intro">
+      <motion.div className="panel hero-intro" {...enter(0)}>
         <AppIcon className="hero-icon" />
         <h1 id="hero-title">
           {L("비밀번호,", "Stop typing")}
           <br />
           {L("이제 안 쳐도 돼요.", "passwords.")}
-          <span className="sub">{L("Presto가 대신 채워요.", "Presto fills them in.")}</span>
+          <span className="sub">{L("로그인 칸을 누르면 Presto가 채워요.", "Tap the sign-in field and Presto fills it.")}</span>
         </h1>
         <div className="cta">
           <Link className="btn btn-dark btn-lg" href="#download">
@@ -75,8 +79,8 @@ function HeroSection() {
             </li>
           ))}
         </ul>
-      </div>
-      <figure className="panel hero-stage">
+      </motion.div>
+      <motion.figure className="panel hero-stage" {...enter(1)}>
         <Shot name="app" className="window" alt={L("Presto Mac 앱: 항목 목록과 GitHub 로그인", "The Presto Mac app: the item list and a GitHub login")} />
         <div className="dock" aria-hidden="true">
           {dock.map(([cls, glyph]) => (
@@ -89,8 +93,8 @@ function HeroSection() {
             <Icon name="trash" className="dock-ico" />
           </span>
         </div>
-      </figure>
-      <figure className="panel hero-phone">
+      </motion.figure>
+      <motion.figure className="panel hero-phone" {...enter(2)}>
         <div className="phone">
           <div className="phone-screen">
             <Shot name="phone" className="screen" alt={L("iPhone의 Presto: 항목 목록", "Presto on iPhone: the item list")} />
@@ -114,7 +118,7 @@ function HeroSection() {
             <span className="home-bar" aria-hidden="true" />
           </div>
         </div>
-      </figure>
+      </motion.figure>
     </Hero>
   );
 }
@@ -188,15 +192,15 @@ const Hero = styled.section`
 function StorySection() {
   const L = useL();
   return (
-    <Story className="story">
+    <Story {...rise} className="story">
       <p>
-        <span className="lead">{L("Presto는 무료 오픈소스 비밀번호 관리자예요.", "Presto is a free, open source password manager.")}</span>{" "}
+        <span className="lead">{L("Presto는 무료 오픈소스 비밀번호 관리자예요.", "Presto is a password manager. It is free and open source.")}</span>{" "}
         {L(
-          "웹사이트와 앱, 휴대폰에서 비밀번호와 일회용 코드, 패스키를 대신 채워요. 금고는 이미 쓰는 클라우드 폴더에 암호화된 파일로 있어요.",
-          "It fills passwords, one-time codes and passkeys on websites, in apps and on your phone. Your vault is an encrypted file in the cloud folder you already use.",
+          "브라우저든 앱이든 휴대폰이든 로그인 칸이 보이면 아이디와 비밀번호를 넣어 줘요. 인증 코드와 패스키도요. 금고는 암호화된 파일 하나라서 iCloud Drive나 Google Drive처럼 지금 쓰는 폴더에 두면 돼요.",
+          "Wherever a sign-in field shows up, in a browser, an app or on your phone, it puts in your username and password. Codes and passkeys too. Your vault is one encrypted file, so it sits in a folder you already sync, like iCloud Drive or Google Drive.",
         )}
       </p>
-      <p>{L("서버도, 계정도, 구독도 없어요.", "No server, no account, no subscription.")}</p>
+      <p>{L("가입할 계정이 없어요. 저희가 돌리는 서버도 없어요.", "There is no account to make, and we run no server.")}</p>
       <div className="tilt" aria-hidden="true">
         <div className="tilt-plane">
           <Shot name="app" className="tilt-soft" alt="" />
@@ -207,7 +211,7 @@ function StorySection() {
   );
 }
 
-const Story = styled.section`
+const Story = styled(motion.section)`
   && { position: relative; margin: 0 calc(50% - 50vw) var(--gap); padding: clamp(64px, 8vw, 128px) clamp(20px, 5vw, 88px) 0; overflow: hidden; }
   p { max-width: 31em; font-family: var(--display); font-size: clamp(22px, 2.1vw, 30px); line-height: 1.34; letter-spacing: -0.02em; color: var(--ink-3); }
   [data-lang="ko"] & p { line-height: 1.5; letter-spacing: -0.015em; }
@@ -227,24 +231,24 @@ const Story = styled.section`
 function FactsSection() {
   const L = useL();
   return (
-    <Facts className="block" aria-label={L("한눈에", "At a glance")}>
+    <Facts {...rise} className="block" aria-label={L("한눈에", "At a glance")}>
       <div>
         <b>{L("0원", "$0")}</b>
-        <span>{L("유료 플랜도, 체험 기간도 없어요.", "No paid plan, no trial, no locked features.")}</span>
+        <span>{L("유료 요금제가 없어요. 모든 기능이 무료예요.", "There is no paid plan. Every feature is free.")}</span>
       </div>
       <div>
         <b>{L("0대", "0")}</b>
-        <span>{L("운영하는 서버가 없어요. 계정도 없어요.", "Servers we run. No account to make either.")}</span>
+        <span>{L("저희가 운영하는 서버 수예요.", "Servers we run.")}</span>
       </div>
       <div>
         <b>{L("1개", "1")}</b>
-        <span>{L("암호화된 금고 파일이 내 클라우드 폴더에 있어요.", "Encrypted vault file, in your own cloud folder.")}</span>
+        <span>{L("금고 파일 수예요. 내 클라우드 폴더에 있어요.", "Vault file, kept in your own cloud folder.")}</span>
       </div>
     </Facts>
   );
 }
 
-const Facts = styled.section`
+const Facts = styled(motion.section)`
   && { display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 24px; padding-bottom: 24px; }
   div { display: grid; gap: 8px; padding: 8px 32px 8px 0; }
   div + div { padding-left: 32px; border-left: 1px solid var(--line); }
@@ -262,18 +266,18 @@ const Facts = styled.section`
 function FeelSection() {
   const L = useL();
   return (
-    <Feel className="block" id="feel">
+    <Feel {...rise} className="block" id="feel">
       <div className="feature-copy">
         <p className="eyebrow">{L("자동 입력", "Autofill")}</p>
         <h2>
-          {L("누르면,", "Tap.")}
+          {L("칸을 누르면", "Tap the field")}
           <br />
-          {L("채워져 있어요.", "It's filled.")}
+          {L("벌써 채워져 있어요.", "and it's already filled.")}
         </h2>
         <p>
           {L(
-            "로그인 칸을 누르면 그 사이트에 맞는 항목만 보여요. 새 비밀번호는 저장하고, 바뀐 비밀번호는 업데이트해요. 주소, 카드, 주민등록번호도 채워요.",
-            "Tap a sign-in field and only the items for that site show up. New passwords get saved and changed ones updated. Addresses, cards and ID numbers too.",
+            "github.com에서 로그인 칸을 누르면 GitHub 항목만 떠요. 새로 만든 비밀번호는 저장하고, 바꾼 비밀번호는 고쳐 둬요. 배송지 주소와 카드 번호도 같은 방식으로 채워요.",
+            "Tap the sign-in field on github.com and only your GitHub items show up. New passwords get saved, changed ones get updated. Shipping addresses and card numbers fill the same way.",
           )}
         </p>
       </div>
@@ -324,7 +328,7 @@ function FeelSection() {
   );
 }
 
-const Feel = styled.section`
+const Feel = styled(motion.section)`
   && { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
   .feature-copy p:not(.eyebrow) { margin-top: 24px; color: var(--ink-2); font-size: 18px; max-width: 26em; }
   .demo-fill { position: relative; display: grid; place-items: center; padding: 40px 0 0; }
@@ -355,17 +359,17 @@ const Feel = styled.section`
 function VaultSection() {
   const L = useL();
   return (
-    <Vault className="block" id="no-server">
+    <Vault {...rise} className="block" id="no-server">
       <p className="eyebrow">{L("서버 없음", "No server")}</p>
       <h2>
-        {L("금고는 내 폴더에.", "The vault lives in your folder.")}
+        {L("금고는 내 클라우드 폴더에 있고,", "Your vault sits in your cloud folder.")}
         <br />
-        {L("열쇠는 내 기기에.", "The key stays on your device.")}
+        {L("열 수 있는 건 내 기기뿐이에요.", "Only your devices can open it.")}
       </h2>
       <p className="vault-lede">
         {L(
-          "기기에서 암호화한 다음 이미 쓰는 클라우드 폴더에 올려요. 클라우드 회사도 Presto도 열 수 없어요. 인터넷 없이도 다 되고, 두 기기에서 고쳐도 항목별로 합쳐요.",
-          "Encrypted on your device, then saved to the cloud folder you already use. Neither the cloud provider nor Presto can open it. Everything works offline, and edits from two devices merge item by item.",
+          "파일은 올리기 전에 기기에서 먼저 암호화돼요. 그래서 클라우드 회사나 저희가 파일을 가져가도 안은 못 봐요. 비행기 안에서도 다 되고, 노트북과 휴대폰에서 따로 고친 건 항목 단위로 합쳐요.",
+          "The file is encrypted on your device before it goes up. If the cloud company or we got hold of it, we still couldn't read it. It all works on a plane, and edits made on your laptop and phone merge item by item.",
         )}
       </p>
       <div className="vault-art" aria-hidden="true">
@@ -418,7 +422,7 @@ function VaultSection() {
   );
 }
 
-const Vault = styled.section`
+const Vault = styled(motion.section)`
   && { text-align: center; }
   h2 { margin: 0 auto; }
   .vault-lede { margin: 24px auto 0; max-width: 34em; color: var(--ink-2); font-size: 18px; }
@@ -448,37 +452,37 @@ function AgentsSection() {
   const L = useL();
   const why = L("배포 상태 확인", "check the deploy");
   return (
-    <Band className="band" id="agents">
+    <Band {...rise} className="band" id="agents">
       <div className="band-in">
         <div className="agents-copy">
           <p className="eyebrow">{L("AI 에이전트", "AI agents")}</p>
           <h2>
-            {L("에이전트는 로그인만 해요.", "Agents sign in.")}
+            {L("에이전트가 로그인해도", "Agents can sign in")}
             <br />
-            {L("비밀번호는 못 봐요.", "They never see the password.")}
+            {L("비밀번호는 안 보여요.", "without seeing the password.")}
           </h2>
           <p>
             {L(
-              "에이전트는 항목 이름과 사이트만 알아요. 값은 Presto가 직접 넣어요. 신분증·계좌·카드는 기본으로 쓸 수 없어요.",
-              "Agents only know item names and sites. Presto types the values itself. ID cards, bank accounts and cards are off-limits by default.",
+              "Claude Code 같은 에이전트가 아는 건 항목 이름과 사이트 주소뿐이에요. 비밀번호는 Presto가 직접 입력해요. 신분증, 계좌, 카드 항목은 처음부터 막혀 있어요.",
+              "An agent like Claude Code only learns the item name and the site address. Presto types the password itself. ID, bank account and card items are blocked from the start.",
             )}
           </p>
           <ol className="flow">
             <li>
               <span>1</span>
-              {L("에이전트가 로그인을 요청해요.", "An agent asks to sign in.")}
+              {L("에이전트가 GitHub에 로그인하겠다고 요청해요.", "An agent asks to sign in to GitHub.")}
             </li>
             <li>
               <span>2</span>
-              {L("Touch ID로 매번 승인해요.", "You approve each use with Touch ID.")}
+              {L("Mac에 승인 창이 뜨고, Touch ID로 허락해요.", "Your Mac asks, and you allow it with Touch ID.")}
             </li>
             <li>
               <span>3</span>
-              {L("주소가 맞을 때만 Presto가 채워요.", "Presto fills only on a matching address.")}
+              {L("주소가 github.com일 때만 Presto가 채워요.", "Presto fills only if the address is github.com.")}
             </li>
             <li>
               <span>4</span>
-              {L("누가, 언제, 왜 썼는지 남아요.", "Who, when and why is logged.")}
+              {L("어느 에이전트가 언제, 무슨 일로 썼는지 기록돼요.", "Which agent used it, when and for what is written down.")}
             </li>
           </ol>
           <Link className="more-link" href="/presto/security#agents">
@@ -506,7 +510,7 @@ function AgentsSection() {
               {` ${L("마지막 배포가 성공했어요.", "The last deploy succeeded.")}`}
             </pre>
           </div>
-          <div className="ask">
+          <motion.div className="ask" initial={{ opacity: 0, y: 16, scale: 0.97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.35, ease }}>
             <strong>{L("Claude Code의 로그인 요청", "Claude Code wants to sign in")}</strong>
             <span className="ask-item">
               <span className="tile tile-dark">
@@ -522,14 +526,14 @@ function AgentsSection() {
               <span className="b">{L("거부", "Deny")}</span>
               <span className="b b-dark">{L("허용", "Allow")}</span>
             </span>
-          </div>
+          </motion.div>
         </div>
       </div>
     </Band>
   );
 }
 
-const Band = styled.section`
+const Band = styled(motion.section)`
   && { margin: 0 calc(50% - 50vw); background: #0b0c0e; color: #ececef; }
   [data-scheme="dark"] && { background: linear-gradient(180deg, #111214, #16171a); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), inset 0 -1px 0 rgb(255 255 255 / 0.06); }
   .band-in { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: center; max-width: 1200px; margin: 0 auto; padding: clamp(88px, 10vw, 150px) 32px; }
@@ -574,34 +578,34 @@ const Band = styled.section`
 function MoreSection() {
   const L = useL();
   const feats: [GlyphName, string, string][] = [
-    ["fingerprint", "Touch ID · Face ID", L("금고 비밀번호는 가끔만 입력해요.", "Type your vault password only now and then.")],
-    ["clock", L("일회용 코드", "One-time codes"), L("2단계 인증 코드도 같이 채워요.", "Two-factor codes fill in with the password.")],
-    ["passkey", L("패스키", "Passkeys"), L("만들고, 모든 기기에서 써요.", "Create them, use them on every device.")],
-    ["command", L("빠른 찾기", "Quick access"), L("어디서든 단축키 하나로 찾고 채워요.", "Find and fill from anywhere with one shortcut.")],
-    ["shieldCheck", L("보안 점검", "Watchtower"), L("유출, 약함, 중복을 알려줘요.", "Flags leaked, weak and reused passwords.")],
-    ["users", L("공유", "Sharing"), L("가족·팀과 항목을 나눠요.", "Share items with family and teammates.")],
-    ["download", L("가져오기", "Import"), L("쓰던 앱에서 내보낸 파일 그대로.", "Bring the export from your old app.")],
-    ["terminal", "CLI", L("사람도 에이전트도 같은 명령으로.", "One command line for people and agents.")],
+    ["fingerprint", "Touch ID · Face ID", L("평소엔 지문이나 얼굴로 열어요.", "Most days you unlock with a finger or a glance.")],
+    ["clock", L("일회용 코드", "One-time codes"), L("2단계 인증 코드도 비밀번호 다음에 바로 넣어요.", "Two-factor codes go in right after the password.")],
+    ["passkey", L("패스키", "Passkeys"), L("한 기기에서 만든 패스키를 다른 기기에서도 써요.", "A passkey made on one device works on the others.")],
+    ["command", L("빠른 찾기", "Quick access"), L("단축키를 누르고 이름 몇 글자만 치면 찾아요.", "Press the shortcut, type a few letters, done.")],
+    ["shieldCheck", L("보안 점검", "Security check"), L("유출됐거나 여러 곳에 쓴 비밀번호를 찾아 줘요.", "Finds passwords that leaked or that you reuse.")],
+    ["users", L("공유", "Sharing"), L("와이파이 비밀번호를 가족과 같이 써요.", "Share the Wi-Fi password with your family.")],
+    ["download", L("가져오기", "Import"), L("쓰던 앱에서 내보낸 파일을 그대로 넣어요.", "Drop in the export from the app you used before.")],
+    ["terminal", "CLI", L("터미널에서 사람과 에이전트가 같은 명령을 써요.", "People and agents use the same commands in a terminal.")],
   ];
   return (
-    <More className="block">
-      <h2>{L("필요한 건 다 있어요.", "Everything you'd expect.")}</h2>
+    <More {...rise} className="block">
+      <h2>{L("이런 것도 돼요", "It also does these")}</h2>
       <ul className="feats">
-        {feats.map(([glyph, title, body]) => (
-          <li key={glyph}>
+        {feats.map(([glyph, title, body], i) => (
+          <motion.li key={glyph} {...item(i)}>
             <Icon name={glyph} className="feat-ico" />
             <div>
               <strong>{title}</strong>
               <span>{body}</span>
             </div>
-          </li>
+          </motion.li>
         ))}
       </ul>
     </More>
   );
 }
 
-const More = styled.section`
+const More = styled(motion.section)`
   && { margin-top: 24px; font-size: 16px; }
   .feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px 40px; margin-top: 56px; }
   .feats li { display: grid; gap: 4px; align-content: start; }
@@ -632,43 +636,43 @@ function GetSection() {
     ["android", "Android", app, false],
   ];
   return (
-    <Get className="block" id="download">
+    <Get {...rise} className="block" id="download">
       <div className="get-copy">
         <p className="eyebrow">{L("출시", "Availability")}</p>
-        <h2>{L("지금은 만드는 중이에요.", "In development.")}</h2>
+        <h2>{L("아직 만들고 있어요.", "Still being built.")}</h2>
         <p>
           {L(
-            "컴퓨터 앱과 브라우저 확장부터 출시하고, 휴대폰 앱이 뒤따라요. 모두 같은 금고를 써요.",
-            "Computer apps and browser extensions ship first, phone apps follow. All of them open the same vault.",
+            "Mac, Windows, Linux 앱과 브라우저 확장이 먼저 나와요. iPhone과 Android 앱은 그다음이에요. 어디서 열어도 같은 금고예요.",
+            "The Mac, Windows and Linux apps and the browser extensions come first. iPhone and Android follow. Every one of them opens the same vault.",
           )}
         </p>
         <div className="free">
           <AppIcon className="free-icon" />
           <p>
-            <strong>{L("무료예요. 앞으로도.", "Free. For good.")}</strong>{" "}
+            <strong>{L("계속 무료예요.", "It stays free.")}</strong>{" "}
             {L(
-              "운영할 서버가 없어서 구독도 없어요. 코드는 MIT 라이선스로 공개돼 있어요.",
-              "With no server to run there is nothing to subscribe to. The code is MIT licensed.",
+              "서버 비용이 들지 않아서 구독료를 받을 이유가 없어요. 코드는 MIT 라이선스로 공개해요.",
+              "We pay for no servers, so there's nothing to charge a subscription for. The code is MIT licensed.",
             )}{" "}
             <a href={GITHUB}>GitHub</a>
           </p>
         </div>
       </div>
       <ul className="plats">
-        {plats.map(([logo, name, kind, first]) => (
-          <li key={name}>
+        {plats.map(([logo, name, kind, first], i) => (
+          <motion.li key={name} {...item(i)}>
             <Brand name={logo} className="plat-logo" />
             <strong>{name}</strong>
             <span className="plat-kind">{kind}</span>
             <span className={first ? "plat-when first" : "plat-when"}>{first ? L("먼저 출시", "First") : L("다음", "Next")}</span>
-          </li>
+          </motion.li>
         ))}
       </ul>
     </Get>
   );
 }
 
-const Get = styled.section`
+const Get = styled(motion.section)`
   && { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: start; }
   .get-copy > p:not(.eyebrow) { margin-top: 24px; color: var(--ink-2); font-size: 18px; max-width: 26em; }
   .free { display: flex; gap: 18px; align-items: flex-start; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); }
@@ -733,7 +737,7 @@ function FaqSection() {
     ],
   ];
   return (
-    <Faq className="block" id="faq">
+    <Faq {...rise} className="block" id="faq">
       <h2>{L("자주 묻는 질문", "FAQ")}</h2>
       <div className="faq-list">
         {items.map(([q, a]) => (
@@ -747,7 +751,7 @@ function FaqSection() {
   );
 }
 
-const Faq = styled.section`
+const Faq = styled(motion.section)`
   && { max-width: 820px; }
   h2 { text-align: center; margin-bottom: 48px; }
   details { border-top: 1px solid var(--line); }
@@ -763,9 +767,9 @@ const Faq = styled.section`
 function EndingSection() {
   const L = useL();
   return (
-    <Ending className="ending" aria-label={L("다운로드", "Download")}>
+    <Ending {...rise} className="ending" aria-label={L("다운로드", "Download")}>
       <Wordmark className="ending-mark" />
-      <p>{L("이제 비밀번호는 Presto에게.", "Leave the passwords to Presto.")}</p>
+      <p>{L("다음 로그인부터는 안 쳐도 돼요.", "Starting with your next sign-in, skip the typing.")}</p>
       <div className="cta">
         <Link className="btn btn-dark btn-lg" href="#download">
           <DownIcon />
@@ -779,7 +783,7 @@ function EndingSection() {
   );
 }
 
-const Ending = styled.section`
+const Ending = styled(motion.section)`
   && { position: relative; display: grid; justify-items: center; gap: 22px; padding: clamp(100px, 12vw, 180px) 24px; text-align: center; }
   &&::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(900px, 100%); height: 420px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(56 239 125 / 0.16), transparent); z-index: -1; }
   .ending-mark { height: 72px; width: auto; color: var(--ink); }

@@ -1,6 +1,8 @@
+import { motion } from "motion/react";
 import styled from "styled-components";
 
 import { Label, Reveal, useCopy } from "./ui";
+import { ease } from "../design/foundation";
 
 export function Ways() {
   const t = useCopy();
@@ -11,6 +13,7 @@ export function Ways() {
         {t.ways.items.map(([title, body], i) => (
           <Reveal key={title} delay={i * 0.08}>
             <Item>
+              <Line initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.9, delay: 0.1 + i * 0.08, ease: ease }} />
               <b>{String(i + 1).padStart(2, "0")}</b>
               <strong>{title}</strong>
               <span>{body}</span>
@@ -20,11 +23,11 @@ export function Ways() {
       </List>
       <Reveal>
         <Facts>
-          {t.facts.map(([k, v]) => (
-            <div key={k}>
+          {t.facts.map(([k, v], i) => (
+            <motion.div key={k} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.06 }}>
               <dt>{k}</dt>
               <dd>{v}</dd>
-            </div>
+            </motion.div>
           ))}
         </Facts>
       </Reveal>
@@ -48,11 +51,19 @@ const List = styled.ol`
   }
 `;
 
+const Line = styled(motion.i)`
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: ${(p) => p.theme.ink};
+  transform-origin: left;
+`;
+
 const Item = styled.li`
+  position: relative;
   display: grid;
   gap: 10px;
   padding-top: 20px;
-  border-top: 1px solid ${(p) => p.theme.ink};
   b {
     font: 500 13px ${(p) => p.theme.mono};
     color: ${(p) => p.theme.ink3};

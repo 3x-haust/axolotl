@@ -1,0 +1,7 @@
+{
+  "name": "axolotl-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": { "serve": "./serve.mjs" }
+}

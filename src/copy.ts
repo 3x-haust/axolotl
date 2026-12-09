@@ -3,24 +3,24 @@ import type { Lang } from "./store";
 const ko = {
   nav: { work: "만드는 것", about: "회사" },
   intro: {
-    lead: "아홀로틀은 매일 쓰는 도구를 작고 단단하게 만들어요.",
-    rest: "귀찮은 일은 소프트웨어가 하고, 사람은 하던 일을 계속하게요.",
+    lead: "아홀로틀은 매일 손이 가는 작은 프로그램을 만들어요.",
+    rest: "비밀번호 입력처럼 하루에 몇 번씩 하는 귀찮은 일부터 덜어 내고 있어요.",
   },
   work: {
     label: "만드는 것",
-    line: "무료 오픈소스 비밀번호 관리자.",
-    lineRest: "서버도 계정도 없이, 어디서나 대신 채워요.",
+    line: "무료 오픈소스 비밀번호 관리자예요.",
+    lineRest: "로그인 칸을 누르면 채워 주고, 금고는 내 클라우드 폴더에 둬요.",
     status: "개발 중",
     more: "자세히 보기",
     nextLabel: "다음",
-    next: "다음 도구를 만들고 있어요. 나오면 여기에 올릴게요.",
+    next: "다음 것도 만들고 있어요. 나오면 여기 올릴게요.",
   },
   ways: {
     label: "일하는 방식",
     items: [
-      ["작게, 확실하게.", "한 가지 일을 끝까지 잘하는 도구를 만들어요. 기능을 늘리기보다 덜 신경 쓰게 만드는 쪽을 골라요."],
-      ["내 것은 내 기기에.", "서버 없이 되는 일은 서버 없이 해요. 데이터는 쓰는 사람이 가진 곳에 두고, 코드는 공개해요."],
-      ["사람과 에이전트가 같이.", "AI 에이전트가 일을 도와도, 마지막 결정과 확인은 사람이 하게 만들어요."],
+      ["한 가지 일만 해요.", "프로그램 하나가 맡는 일은 하나예요. 기능을 하나 더 넣을지 고민될 때는 대개 빼요."],
+      ["서버는 꼭 필요할 때만 둬요.", "서버 없이 되는 일이면 서버를 두지 않아요. 데이터는 쓰는 사람의 기기와 폴더에 있고, 코드는 공개해요."],
+      ["마지막 확인은 사람이 해요.", "AI 에이전트가 일을 거들 때도 돈이나 계정이 걸린 일은 사람에게 먼저 물어보게 만들어요."],
     ] as [string, string][],
   },
   facts: [
@@ -36,24 +36,24 @@ const ko = {
 const en: typeof ko = {
   nav: { work: "Work", about: "Company" },
   intro: {
-    lead: "Axolotl makes small, sturdy tools for every day.",
-    rest: "Software does the tedious part, so people can keep doing theirs.",
+    lead: "Axolotl makes small programs you reach for every day.",
+    rest: "We start with the chores you repeat several times a day, like typing passwords.",
   },
   work: {
     label: "What we make",
     line: "A free, open source password manager.",
-    lineRest: "No server, no account. It fills in for you, everywhere.",
+    lineRest: "Tap a sign-in field and it fills it. Your vault stays in your own cloud folder.",
     status: "In development",
     more: "Learn more",
     nextLabel: "Next",
-    next: "The next tool is in the works. It will show up here.",
+    next: "We're building the next one. It will show up here.",
   },
   ways: {
     label: "How we work",
     items: [
-      ["Small and certain.", "Tools that do one job all the way. We pick less to think about over more features."],
-      ["Yours stays yours.", "If it works without a server, it runs without one. Data lives where its owner keeps it, and the code is open."],
-      ["People and agents, together.", "AI agents can help with the work, but a person makes the final call."],
+      ["One job each.", "Each program does one thing. When we're unsure about adding a feature, we usually leave it out."],
+      ["Servers only when needed.", "If something works without a server, we don't add one. Your data stays on your devices and in your folders, and the code is public."],
+      ["A person checks last.", "When an AI agent helps out, anything that touches money or accounts asks a person first."],
     ],
   },
   facts: [

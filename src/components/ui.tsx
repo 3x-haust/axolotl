@@ -4,6 +4,7 @@ import styled, { useTheme } from "styled-components";
 
 import { copy } from "../copy";
 import { usePrefs } from "../store";
+import { ease } from "../design/foundation";
 
 export const useCopy = () => copy[usePrefs((s) => s.lang)];
 
@@ -19,7 +20,7 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, delay, ease: ease }}
     >
       {children}
     </motion.div>

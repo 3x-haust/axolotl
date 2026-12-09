@@ -4,6 +4,7 @@ import styled from "styled-components";
 import symbolBlack from "../assets/symbol-black.png";
 import symbolWhite from "../assets/symbol-white.png";
 import { useCopy, usePick } from "./ui";
+import { ease } from "../design/foundation";
 
 export function Intro() {
   const t = useCopy();
@@ -14,7 +15,7 @@ export function Intro() {
       <Title
         initial={{ opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.9, delay: 0.15, ease: ease }}
       >
         <Lead>{t.intro.lead}</Lead> {t.intro.rest}
       </Title>
@@ -24,9 +25,9 @@ export function Intro() {
         height={509}
         alt=""
         aria-hidden="true"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.07 }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 0.07, scale: 1 }}
+        transition={{ duration: 1.4, ease: "easeOut" }}
       />
     </Section>
   );

@@ -1,11 +1,9 @@
-const shared = {
-  font: `"SF Pro Text", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", "Malgun Gothic", system-ui, sans-serif`,
-  display: `"SF Pro Display", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", "Malgun Gothic", system-ui, sans-serif`,
-  mono: `ui-monospace, "SF Mono", Menlo, Consolas, monospace`,
-};
+import { fonts, type Scheme } from "./foundation";
+
+const shared = { font: fonts.text, display: fonts.display, mono: fonts.mono };
 
 export type Theme = typeof shared & {
-  scheme: "light" | "dark";
+  scheme: Scheme;
   page: string;
   card: string;
   ink: string;
@@ -52,3 +50,5 @@ export const dark: Theme = {
   stage:
     "radial-gradient(90% 120% at 100% 0%, rgb(126 110 214 / 0.32) 0%, transparent 55%), radial-gradient(80% 100% at 0% 100%, rgb(47 201 118 / 0.22) 0%, transparent 60%), linear-gradient(140deg, #10201a, #0f1e23 55%, #1a1730)",
 };
+
+export const axolotl = { light, dark };

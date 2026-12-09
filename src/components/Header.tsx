@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import styled from "styled-components";
 
 import lockupBlack from "../assets/lockup-black.png";
@@ -5,6 +6,7 @@ import lockupWhite from "../assets/lockup-white.png";
 import { Link } from "../router";
 import { usePrefs } from "../store";
 import { Pill, useCopy, usePick } from "./ui";
+import { ease } from "../design/foundation";
 
 export function Header() {
   const t = useCopy();
@@ -12,7 +14,7 @@ export function Header() {
   const { mode, cycleMode, lang, setLang } = usePrefs();
 
   return (
-    <Bar>
+    <Bar initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: ease }}>
       <Link href="/" aria-label="Axolotl">
         <Logo src={pick(lockupBlack, lockupWhite)} width={1856} height={508} alt="Axolotl" />
       </Link>
@@ -51,7 +53,7 @@ function ModeIcon({ mode }: { mode: "system" | "light" | "dark" }) {
   );
 }
 
-const Bar = styled.header`
+const Bar = styled(motion.header)`
   display: flex;
   align-items: center;
   justify-content: space-between;

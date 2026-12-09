@@ -1,5 +1,5 @@
-import { MotionConfig } from "motion/react";
-import { useEffect, useSyncExternalStore } from "react";
+import { MotionConfig, motion } from "motion/react";
+import { Suspense, lazy, useEffect, useSyncExternalStore } from "react";
 import styled, { ThemeProvider, createGlobalStyle } from "styled-components";
 
 import { Footer } from "./components/Footer";
@@ -7,10 +7,14 @@ import { Header } from "./components/Header";
 import { Intro } from "./components/Intro";
 import { Ways } from "./components/Ways";
 import { Work } from "./components/Work";
-import { PrestoHome, PrestoSecurity } from "./presto";
+import { useHead } from "./head";
 import { useRoute } from "./router";
 import { usePrefs } from "./store";
-import { dark, light } from "./theme";
+import { dark, light } from "./design/axolotl";
+import { motionPresets } from "./design/foundation";
+
+const PrestoHome = lazy(() => import("./presto").then((m) => ({ default: m.PrestoHome })));
+const PrestoSecurity = lazy(() => import("./presto").then((m) => ({ default: m.PrestoSecurity })));
 
 const query = window.matchMedia("(prefers-color-scheme: dark)");
 const subscribe = (cb: () => void) => {
@@ -29,6 +33,7 @@ export function App() {
   const lang = usePrefs((s) => s.lang);
   const theme = scheme === "dark" ? dark : light;
   const path = useRoute((s) => s.path);
+  useHead(path, lang);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -39,6 +44,8 @@ export function App() {
     <ThemeProvider theme={theme}>
       <MotionConfig reducedMotion="user">
         <Global />
+        <Suspense fallback={null}>
+        <motion.div key={path} {...motionPresets.page}>
         {path === "/presto" ? (
           <PrestoHome />
         ) : path === "/presto/security" ? (
@@ -54,6 +61,8 @@ export function App() {
             <Footer />
           </>
         )}
+        </motion.div>
+        </Suspense>
       </MotionConfig>
     </ThemeProvider>
   );
