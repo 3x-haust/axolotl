@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import styled from "styled-components";
 
-import { GITHUB, useL } from "./graphics";
+import { REPORT, useL } from "./graphics";
 import { PrestoLayout } from "./Layout";
 import { AgentView } from "./security/AgentView";
 import { CloudView } from "./security/CloudView";
@@ -393,9 +393,9 @@ export function PrestoSecurity() {
             <StatusList
               rows={[
                 [
-                  "now",
+                  "done",
                   L("코드 공개", "Public code"),
-                  L("모든 코드를 GitHub에 올릴 거예요. 공개 날짜는 아직 정하지 않았어요.", "All the code goes on GitHub. The date isn't set yet."),
+                  L("모든 코드가 GitHub의 3x-haust/presto에 있어요. MIT 라이선스예요.", "All the code is on GitHub at 3x-haust/presto, under the MIT license."),
                 ],
                 [
                   "plan",
@@ -468,7 +468,7 @@ export function PrestoSecurity() {
                 "Please don't open a public issue. Report it privately on GitHub, so it can be fixed before it becomes public.",
               )}
             </p>
-            <a className="btn btn-dark" href={GITHUB}>
+            <a className="btn btn-dark" href={REPORT}>
               {L("비공개로 보고하기", "Report privately")}
             </a>
           </Reveal>

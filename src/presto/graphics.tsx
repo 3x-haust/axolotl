@@ -14,7 +14,8 @@ import { brands, type BrandName } from "./brands";
 import { glyphs, type GlyphName } from "./glyphs";
 import { symbolGradient, symbolPath, wordmarkGradient, wordmarkLetters, wordmarkSymbolPath } from "./marks";
 
-export const GITHUB = "#";
+export const GITHUB = "https://github.com/3x-haust/presto";
+export const REPORT = `${GITHUB}/security/advisories/new`;
 
 export function useLang(): Lang {
   return usePrefs((s) => s.lang);

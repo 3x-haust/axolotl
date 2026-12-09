@@ -1,0 +1,5 @@
+Contact: https://github.com/3x-haust/presto/security/advisories/new
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: ko, en
+Canonical: https://axolotl.zip/.well-known/security.txt
+Policy: https://github.com/3x-haust/presto/blob/main/SECURITY.md
