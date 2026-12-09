@@ -1,0 +1,166 @@
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import styled from "styled-components";
+
+import appDark from "../assets/app-dark-ko.webp";
+import appLight from "../assets/app-light-ko.webp";
+import prestoIcon from "../assets/presto-icon.svg";
+import { Label, Pill, Reveal, useCopy, usePick } from "./ui";
+
+export function Work() {
+  const t = useCopy();
+  const pick = usePick();
+  const card = useRef<HTMLAnchorElement>(null);
+  const { scrollYProgress } = useScroll({ target: card, offset: ["start end", "end start"] });
+  const shotY = useTransform(scrollYProgress, [0, 1], [60, -40]);
+
+  return (
+    <Section id="work" aria-labelledby="work-title">
+      <Label id="work-title">{t.work.label}</Label>
+      <Reveal>
+        <Card ref={card} href="presto/" whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 300, damping: 26 }}>
+          <Text>
+            <App>
+              <img src={prestoIcon} width={695} height={799} alt="" />
+            </App>
+            <Name>Presto</Name>
+            <Line>
+              <span>{t.work.line}</span> {t.work.lineRest}
+            </Line>
+            <Status>
+              <i />
+              {t.work.status}
+            </Status>
+            <Go as="span">{t.work.more}</Go>
+          </Text>
+          <Shot aria-hidden="true">
+            <motion.img src={pick(appLight, appDark)} width={1080} height={700} alt="" style={{ y: shotY }} />
+          </Shot>
+        </Card>
+      </Reveal>
+      <Reveal delay={0.1}>
+        <Next>
+          <Label as="p">{t.work.nextLabel}</Label>
+          <p>{t.work.next}</p>
+        </Next>
+      </Reveal>
+    </Section>
+  );
+}
+
+const Section = styled.section`
+  display: grid;
+  gap: 20px;
+  padding-bottom: 120px;
+`;
+
+const Card = styled(motion.a)`
+  display: grid;
+  grid-template-columns: minmax(300px, 0.75fr) minmax(0, 1.25fr);
+  min-height: 560px;
+  border-radius: 28px;
+  background: ${(p) => p.theme.stage};
+  overflow: hidden;
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+`;
+
+const Text = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 48px;
+  @media (max-width: 900px) {
+    padding: 32px 24px 8px;
+  }
+`;
+
+const App = styled.span`
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: auto;
+  border-radius: 22.5%;
+  background: ${(p) => p.theme.tile};
+  box-shadow: inset 0 0 0 1px ${(p) => p.theme.line}, 0 14px 30px -14px rgb(16 60 40 / 0.45);
+  img {
+    width: 56%;
+  }
+  @media (max-width: 900px) {
+    margin-bottom: 0;
+  }
+`;
+
+const Name = styled.p`
+  margin-top: 32px;
+  font-family: ${(p) => p.theme.display};
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  @media (max-width: 900px) {
+    margin-top: 20px;
+  }
+`;
+
+const Line = styled.p`
+  max-width: 20em;
+  font-size: 18px;
+  color: ${(p) => p.theme.ink2};
+  span {
+    color: ${(p) => p.theme.ink};
+  }
+`;
+
+const Status = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: ${(p) => p.theme.ink2};
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: ${(p) => p.theme.ok};
+  }
+`;
+
+const Go = styled(Pill)`
+  margin-top: 14px;
+`;
+
+const Shot = styled.div`
+  position: relative;
+  img {
+    position: absolute;
+    left: 0;
+    top: 40px;
+    width: 128%;
+    max-width: none;
+    border-radius: 12px;
+    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 40px 80px -30px rgb(20 30 60 / 0.5);
+  }
+  @media (max-width: 900px) {
+    aspect-ratio: 1.25;
+    img {
+      left: 24px;
+      top: 16px;
+      width: 150%;
+    }
+  }
+`;
+
+const Next = styled.div`
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+  margin-top: 12px;
+  padding: 24px 4px 0;
+  border-top: 1px solid ${(p) => p.theme.line};
+  color: ${(p) => p.theme.ink2};
+  font-size: 15px;
+`;

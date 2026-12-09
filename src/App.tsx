@@ -1,0 +1,80 @@
+import { MotionConfig } from "motion/react";
+import { useEffect, useSyncExternalStore } from "react";
+import styled, { ThemeProvider, createGlobalStyle } from "styled-components";
+
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
+import { Intro } from "./components/Intro";
+import { Ways } from "./components/Ways";
+import { Work } from "./components/Work";
+import { usePrefs } from "./store";
+import { dark, light } from "./theme";
+
+const query = window.matchMedia("(prefers-color-scheme: dark)");
+const subscribe = (cb: () => void) => {
+  query.addEventListener("change", cb);
+  return () => query.removeEventListener("change", cb);
+};
+
+function useScheme() {
+  const mode = usePrefs((s) => s.mode);
+  const systemDark = useSyncExternalStore(subscribe, () => query.matches);
+  return mode === "system" ? (systemDark ? "dark" : "light") : mode;
+}
+
+export function App() {
+  const scheme = useScheme();
+  const lang = usePrefs((s) => s.lang);
+  const theme = scheme === "dark" ? dark : light;
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.style.colorScheme = scheme;
+  }, [lang, scheme]);
+
+  return (
+    <ThemeProvider theme={theme}>
+      <MotionConfig reducedMotion="user">
+        <Global />
+        <Header />
+        <Main>
+          <Intro />
+          <Work />
+          <Ways />
+        </Main>
+        <Footer />
+      </MotionConfig>
+    </ThemeProvider>
+  );
+}
+
+const Global = createGlobalStyle`
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: ${(p) => p.theme.page};
+    color: ${(p) => p.theme.ink};
+    font: 16px/1.55 ${(p) => p.theme.font};
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    overflow-x: clip;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  h1, h2, p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #67c3ce; outline-offset: 3px; border-radius: 8px; }
+  img { display: block; max-width: 100%; height: auto; }
+  ol, dl, dd { margin: 0; padding: 0; list-style: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+`;
+
+const Main = styled.main`
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+  @media (max-width: 900px) {
+    padding: 0 20px;
+  }
+`;

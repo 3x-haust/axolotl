@@ -1,0 +1,63 @@
+import styled from "styled-components";
+
+import logoBlack from "../assets/logotype-black.png";
+import logoWhite from "../assets/logotype-white.png";
+import { useCopy, usePick } from "./ui";
+
+export function Footer() {
+  const t = useCopy();
+  const pick = usePick();
+  return (
+    <Foot>
+      <Logo src={pick(logoBlack, logoWhite)} width={1256} height={314} alt="Axolotl" />
+      <Rule aria-hidden="true" />
+      <Links>
+        <a href="presto/">Presto</a>
+        <a href="presto/security.html">{t.foot.security}</a>
+        <span>© 2026 Axolotl</span>
+      </Links>
+    </Foot>
+  );
+}
+
+const Foot = styled.footer`
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 40px 48px;
+  @media (max-width: 900px) {
+    flex-wrap: wrap;
+    padding: 28px 20px 40px;
+  }
+`;
+
+const Logo = styled.img`
+  height: 20px;
+  width: auto;
+`;
+
+const Rule = styled.span`
+  flex: 1;
+  height: 1px;
+  background: ${(p) => p.theme.line};
+  @media (max-width: 900px) {
+    display: none;
+  }
+`;
+
+const Links = styled.nav`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font: 13px ${(p) => p.theme.mono};
+  color: ${(p) => p.theme.ink2};
+  a {
+    color: ${(p) => p.theme.ink};
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+`;
