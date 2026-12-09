@@ -9,12 +9,53 @@ type Route = {
 
 const read = () => ({ path: location.pathname.replace(/\/+$/, "") || "/", hash: location.hash });
 
+history.scrollRestoration = "manual";
+
+let saving = 0;
+function saveScroll() {
+  if (saving) return;
+  saving = window.setTimeout(() => {
+    saving = 0;
+    history.replaceState({ ...history.state, y: Math.round(scrollY) }, "");
+  }, 200);
+}
+
+let restoring = 0;
+function restoreScroll(y: number) {
+  cancelAnimationFrame(restoring);
+  if (!y) return;
+  const until = performance.now() + 4000;
+  const stop = () => {
+    cancelAnimationFrame(restoring);
+    removeEventListener("wheel", stop);
+    removeEventListener("touchstart", stop);
+    removeEventListener("keydown", stop);
+  };
+  addEventListener("wheel", stop, { passive: true });
+  addEventListener("touchstart", stop, { passive: true });
+  addEventListener("keydown", stop);
+  const step = () => {
+    window.scrollTo(0, y);
+    if (Math.abs(scrollY - y) < 2 && document.documentElement.scrollHeight >= y + innerHeight) return stop();
+    if (performance.now() > until) return stop();
+    restoring = requestAnimationFrame(step);
+  };
+  restoring = requestAnimationFrame(step);
+}
+
+addEventListener("scroll", saveScroll, { passive: true });
+addEventListener("pagehide", () => history.replaceState({ ...history.state, y: Math.round(scrollY) }, ""));
+restoreScroll(history.state?.y ?? 0);
+
 export const useRoute = create<Route>()((set) => ({
   ...read(),
   go: (to) => {
     const url = new URL(to, location.href);
     const same = url.pathname === location.pathname;
-    history.pushState(null, "", url.pathname + url.search + url.hash);
+    clearTimeout(saving);
+    saving = 0;
+    history.replaceState({ ...history.state, y: Math.round(scrollY) }, "");
+    history.pushState({ y: 0 }, "", url.pathname + url.search + url.hash);
     set(read());
     if (url.hash) {
       requestAnimationFrame(() => document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: same ? "smooth" : "auto" }));
@@ -24,7 +65,10 @@ export const useRoute = create<Route>()((set) => ({
   },
 }));
 
-window.addEventListener("popstate", () => useRoute.setState(read()));
+window.addEventListener("popstate", (e) => {
+  useRoute.setState(read());
+  restoreScroll(e.state?.y ?? 0);
+});
 
 export function Link({ href = "/", onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   const go = useRoute((s) => s.go);
