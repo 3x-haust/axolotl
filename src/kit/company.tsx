@@ -1,4 +1,8 @@
+import { motion } from "motion/react";
+import type { ReactNode } from "react";
 import styled from "styled-components";
+
+import { ease } from "../design/foundation";
 
 import type { Text } from "./types";
 
@@ -19,6 +23,8 @@ export const company = {
   email: "me@3xhaust.dev",
 };
 
+type Lang = "ko" | "en";
+
 export function Socials({ className }: { className?: string }) {
   return (
     <SocialList className={className}>
@@ -36,93 +42,263 @@ export function Socials({ className }: { className?: string }) {
   );
 }
 
-export function Legal({ lang, className }: { lang: "ko" | "en"; className?: string }) {
-  const i = lang === "ko" ? 0 : 1;
-  const mail = <a href={`mailto:${company.email}`}>{company.email}</a>;
+export function Legal({ lang, className }: { lang: Lang; className?: string }) {
+  const ko = lang === "ko";
+  const rows: [string, ReactNode][][] = [
+    [
+      [ko ? "상호" : "Business", ko ? company.name[0] : company.name[1]],
+      [ko ? "대표자" : "Representative", ko ? company.owner[0] : company.owner[1]],
+      [ko ? "사업자등록번호" : "Registration no.", company.registration],
+    ],
+    [[ko ? "개인정보보호책임자" : "Privacy officer", <a href={`mailto:${company.email}`}>{company.email}</a>]],
+  ];
   return (
     <LegalText className={className}>
-      <p>{i === 0 ? "© 2026 Axolotl. 모든 권리 보유." : "© 2026 Axolotl. All rights reserved."}</p>
-      <p>
-        {i === 0 ? (
-          <>
-            <Item>상호 : {company.name[0]}</Item>
-            <Sep />
-            <Item>대표자 : {company.owner[0]}</Item>
-            <Sep />
-            <Item>사업자 등록번호 : {company.registration}</Item>
-          </>
-        ) : (
-          <>
-            <Item>Business name: {company.name[1]}</Item>
-            <Sep />
-            <Item>Representative: {company.owner[1]}</Item>
-            <Sep />
-            <Item>Business registration no.: {company.registration}</Item>
-          </>
-        )}
-      </p>
-      <p>
-        {i === 0 ? <>개인정보보호책임자 : {company.owner[0]} ({mail})</> : <>Privacy officer: {company.owner[1]} ({mail})</>}
-      </p>
+      {rows.map((row, r) => (
+        <p key={r}>
+          {row.map(([k, v]) => (
+            <span key={k}>
+              <b>{k}</b>
+              {v}
+            </span>
+          ))}
+        </p>
+      ))}
     </LegalText>
   );
 }
 
-function Sep() {
-  return <Bar aria-hidden="true">|</Bar>;
+export function SiteFooter({
+  lang,
+  brand,
+  line,
+  nav,
+  aside,
+  width = 1200,
+  className,
+}: {
+  lang: Lang;
+  brand: ReactNode;
+  line?: ReactNode;
+  nav?: ReactNode;
+  aside?: ReactNode;
+  width?: number;
+  className?: string;
+}) {
+  return (
+    <Foot
+      className={className}
+      $width={width}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+      transition={{ duration: 0.8, ease }}
+    >
+      <Panel>
+        <Top>
+          <Lead>
+            <BrandSlot>{brand}</BrandSlot>
+            {line && <Line>{line}</Line>}
+            {nav && <Nav aria-label={lang === "ko" ? "바닥글" : "Footer"}>{nav}</Nav>}
+          </Lead>
+          <Socials />
+        </Top>
+        <Bottom>
+          <Legal lang={lang} />
+          <End>
+            {aside}
+            <span>© 2026 Axolotl{lang === "ko" ? ". 모든 권리 보유." : ". All rights reserved."}</span>
+          </End>
+        </Bottom>
+      </Panel>
+    </Foot>
+  );
 }
 
-const Item = styled.span`
-  white-space: nowrap;
-  overflow-wrap: anywhere;
+const tint = (n: number) => `color-mix(in srgb, currentColor ${n}%, transparent)`;
+
+const Foot = styled(motion.footer)<{ $width: number }>`
+  width: calc(100% - 64px);
+  max-width: ${(p) => p.$width}px;
+  margin: 48px auto 32px;
+  @media (max-width: 960px) {
+    width: calc(100% - 24px);
+    margin: 32px auto 12px;
+  }
 `;
 
-const Bar = styled.span`
-  margin: 0 8px;
-  opacity: 0.6;
+const Panel = styled.div`
+  position: relative;
+  overflow: hidden;
+  padding: 48px 52px 36px;
+  border-radius: 32px;
+  background: ${tint(3.5)};
+  box-shadow: inset 0 0 0 1px ${tint(6)};
+  @media (max-width: 960px) {
+    padding: 32px 24px 28px;
+    border-radius: 26px;
+  }
+`;
+
+const Top = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px 64px;
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+`;
+
+const Lead = styled.div`
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 14px;
+  min-width: 0;
+`;
+
+const BrandSlot = styled.div`
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  a {
+    display: inline-flex;
+    color: inherit;
+  }
+`;
+
+const Line = styled.p`
+  max-width: 420px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  opacity: 0.62;
+`;
+
+const Nav = styled.nav`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  && a,
+  && button {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: ${tint(6)};
+    color: inherit;
+    font: inherit;
+    font-size: 13.5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  && a:hover,
+  && button:hover {
+    background: ${tint(11)};
+  }
 `;
 
 const SocialList = styled.ul`
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  align-content: start;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
   @media (max-width: 960px) {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
   }
   && a {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    width: 100%;
+    height: 44px;
+    padding: 0 16px 0 6px;
+    border-radius: 999px;
     color: inherit;
     font-size: 14px;
     text-decoration: none;
-    opacity: 0.72;
-    transition: opacity 0.2s;
+    box-shadow: inset 0 0 0 1px ${tint(9)};
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
   }
   && a:hover {
-    opacity: 1;
+    background: ${tint(5)};
+    box-shadow: inset 0 0 0 1px ${tint(14)};
+    transform: translateY(-1px);
   }
   svg {
-    width: 18px;
-    height: 18px;
+    box-sizing: content-box;
+    width: 15px;
+    height: 15px;
+    padding: 8.5px;
+    border-radius: 999px;
     flex: none;
     fill: currentColor;
+    background: ${tint(7)};
+  }
+  @media (max-width: 960px) {
+    && a span {
+      display: none;
+    }
+    && a {
+      justify-content: center;
+      width: 44px;
+      padding: 0;
+      background: ${tint(6)};
+      box-shadow: none;
+    }
+    svg {
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      background: none;
+    }
+  }
+`;
+
+const Bottom = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px 40px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid ${tint(9)};
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
   }
 `;
 
 const LegalText = styled.div`
   display: grid;
   gap: 6px;
-  font-size: 13px;
-  line-height: 1.6;
-  opacity: 0.62;
   min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
   p {
     display: flex;
     flex-wrap: wrap;
+    gap: 2px 18px;
     margin: 0;
+  }
+  span {
+    white-space: nowrap;
+    opacity: 0.72;
+  }
+  b {
+    margin-right: 6px;
+    font-weight: 400;
+    opacity: 0.62;
   }
   && a {
     color: inherit;
@@ -131,5 +307,27 @@ const LegalText = styled.div`
   && a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+`;
+
+const End = styled.div`
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  font-size: 12.5px;
+  white-space: nowrap;
+  > span {
+    opacity: 0.5;
+  }
+  && a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.8;
+  }
+  && a:hover {
+    opacity: 1;
+  }
+  @media (max-width: 960px) {
+    justify-items: start;
   }
 `;
