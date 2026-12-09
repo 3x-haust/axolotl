@@ -26,7 +26,7 @@ Motion rules:
 Each product keeps its web pages in its own repo. This site pulls them in at build time and mounts them. To add a project you change no component here: you add one line to `projects.json`.
 
 ```json
-[{ "id": "presto", "repo": "3x-haust/presto", "dir": "site", "ref": "main" }]
+[{ "id": "presto", "repo": "3x-haust/presto", "dir": "site", "ref": "<commit or branch>" }]
 ```
 
 `scripts/projects.mjs` (run by `dev` and `build`) fills `projects/<id>`:
@@ -81,4 +81,4 @@ The deploy platform starts the site with `serve -s dist`, which would send every
 - caches `/assets` for a year;
 - returns 404 for unknown paths.
 
-A change pushed to a project repo goes live on the next deploy of this site.
+`ref` pins the exact commit that gets deployed. Presto's repo has an Action (`.github/workflows/site.yml`): when `site/` changes on main, it writes the new commit here and pushes, and that push deploys. It uses the deploy key "presto site bump" on this repo, stored as `AXOLOTL_DEPLOY_KEY` in the Presto repo. Copy the same workflow into a new product's repo.

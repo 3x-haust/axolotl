@@ -1,3 +1,8 @@
 [
-  { "id": "presto", "repo": "3x-haust/presto", "dir": "site", "ref": "main" }
+  {
+    "id": "presto",
+    "repo": "3x-haust/presto",
+    "dir": "site",
+    "ref": "13afdc4be5ded0c1985734da7fbffd2c06530d4a"
+  }
 ]

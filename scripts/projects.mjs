@@ -19,8 +19,12 @@ for (const { id, repo, dir, ref = "main" } of list) {
   } else {
     const checkout = join(root, ".projects", id);
     rmSync(checkout, { recursive: true, force: true });
-    git("clone", "--quiet", "--depth", "1", "--branch", ref, "--filter=blob:none", "--sparse", `https://github.com/${repo}.git`, checkout);
+    mkdirSync(checkout, { recursive: true });
+    git("-C", checkout, "init", "--quiet");
+    git("-C", checkout, "remote", "add", "origin", `https://github.com/${repo}.git`);
     git("-C", checkout, "sparse-checkout", "set", dir);
+    git("-C", checkout, "fetch", "--quiet", "--depth", "1", "--filter=blob:none", "origin", ref);
+    git("-C", checkout, "checkout", "--quiet", "FETCH_HEAD");
     source = join(checkout, dir);
   }
   if (existsSync(link) || lstatExists(link)) rmSync(link, { recursive: true, force: true });
