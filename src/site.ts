@@ -56,7 +56,19 @@ export function createSite(manifests: ProjectManifest[]) {
     imageAlt: ["아홀로틀 로고", "The Axolotl logo"],
     schema: { "@context": "https://schema.org", ...organization },
   };
-  const pages: Page[] = [home];
+  const privacy: Page = {
+    path: "/privacy",
+    brand: axolotl,
+    title: ["개인정보처리방침 · Axolotl", "Privacy policy · Axolotl"],
+    description: [
+      "아홀로틀이 axolotl.zip에서 받는 정보, 보관 기간, 국외 이전과 분석 설정을 바꾸는 방법이에요.",
+      "What Axolotl collects on axolotl.zip, how long it is kept, where it goes, and how to change your analytics choice.",
+    ],
+    image: "/og/axolotl.png",
+    imageAlt: ["아홀로틀 로고", "The Axolotl logo"],
+    schema: { "@context": "https://schema.org", "@type": "WebPage", url: `${ORIGIN}/privacy`, publisher: organization },
+  };
+  const pages: Page[] = [home, privacy];
   for (const p of projects) {
     const brand: Brand = {
       id: p.id,
