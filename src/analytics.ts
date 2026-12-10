@@ -1,11 +1,13 @@
 import type { PostHog } from "posthog-js";
 
+import { useConsent } from "./kit/consent";
+
 const KEY = "phc_trC3zL55yPCdtqnrnAvX5fHV6aPt9iQJaNCvyFCkpFac";
 const HOST = "https://us.i.posthog.com";
 
 let client: Promise<PostHog | null> | null = null;
 
-const enabled = () => import.meta.env.PROD && location.hostname === "axolotl.zip" && navigator.doNotTrack !== "1";
+export const enabled = () => import.meta.env.PROD && location.hostname === "axolotl.zip" && navigator.doNotTrack !== "1";
 
 let wake = () => {};
 const ready = new Promise<void>((resolve) => {
@@ -16,28 +18,53 @@ const ready = new Promise<void>((resolve) => {
   else addEventListener("load", later, { once: true });
 });
 
+const BASIC = new Set(["$pageview", "$pageleave", "download_click", "github_click", "security_report_click", "analytics_consent"]);
+const granted = () => useConsent.getState().choice === "granted";
+
+function apply(posthog: PostHog) {
+  if (granted()) posthog.opt_in_capturing({ captureEventName: false });
+  else posthog.opt_out_capturing();
+}
+
 function load() {
   if (!client) {
     client = enabled()
-      ? ready.then(() => import("posthog-js")).then(({ default: posthog }) => {
-          posthog.init(KEY, {
-            api_host: HOST,
-            cookieless_mode: "always",
-            persistence: "memory",
-            autocapture: false,
-            capture_pageview: false,
-            capture_pageleave: true,
-            disable_session_recording: true,
-            disable_surveys: true,
-            advanced_disable_feature_flags: true,
-            ip: false,
-          });
-          return posthog;
-        })
+      ? ready
+          .then(() => import("posthog-js"))
+          .then(({ default: posthog }) => {
+            posthog.init(KEY, {
+              api_host: HOST,
+              cookieless_mode: "on_reject",
+              opt_out_capturing_by_default: true,
+              opt_out_persistence_by_default: true,
+              autocapture: { dom_event_allowlist: ["click"], capture_copied_text: false },
+              enable_heatmaps: true,
+              capture_dead_clicks: false,
+              capture_pageview: false,
+              capture_pageleave: true,
+              disable_session_recording: true,
+              disable_surveys: true,
+              advanced_disable_feature_flags: true,
+              ip: false,
+              before_send: (event) => (!event || granted() || BASIC.has(event.event) || event.event.startsWith("social_") ? event : null),
+            });
+            apply(posthog);
+            return posthog;
+          })
       : Promise.resolve(null);
   }
   return client;
 }
+
+useConsent.subscribe((state, prev) => {
+  if (state.choice === prev.choice || !state.choice || !enabled()) return;
+  wake();
+  void load().then((posthog) => {
+    if (!posthog) return;
+    apply(posthog);
+    posthog.capture("analytics_consent", { choice: state.choice, path: location.pathname });
+  });
+});
 
 export function track(event: string, props: Record<string, unknown> = {}) {
   if (!enabled()) return;
