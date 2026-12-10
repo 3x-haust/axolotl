@@ -20,8 +20,8 @@ export function Header() {
         <Logo src={pick(lockupBlack, lockupWhite)} width={1856} height={508} alt="Axolotl" />
       </Link>
       <Nav>
-        <NavLink href="#work">{t.nav.work}</NavLink>
-        <NavLink href="#about">{t.nav.about}</NavLink>
+        <NavLink href="/#work">{t.nav.work}</NavLink>
+        <NavLink href="/#about">{t.nav.about}</NavLink>
         <Toggle type="button" onClick={() => setLang(lang === "ko" ? "en" : "ko")}>
           {lang === "ko" ? "EN" : "한국어"}
         </Toggle>

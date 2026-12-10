@@ -3,8 +3,10 @@ import { Suspense, useEffect, useSyncExternalStore } from "react";
 import styled, { ThemeProvider, createGlobalStyle } from "styled-components";
 
 import { Footer } from "./components/Footer";
+import { ConsentBanner } from "./components/Consent";
 import { Header } from "./components/Header";
 import { Intro } from "./components/Intro";
+import { Privacy } from "./components/Privacy";
 import { Ways } from "./components/Ways";
 import { Work } from "./components/Work";
 import { trackClicks, trackPage } from "./analytics";
@@ -51,6 +53,12 @@ export function App() {
         <motion.div key={path} {...motionPresets.page}>
         {project ? (
           <ProjectView project={project} path={path} />
+        ) : path === "/privacy" ? (
+          <>
+            <Header />
+            <Privacy />
+            <Footer />
+          </>
         ) : (
           <>
             <Header />
@@ -64,6 +72,7 @@ export function App() {
         )}
         </motion.div>
         </Suspense>
+        <ConsentBanner />
       </MotionConfig>
     </ThemeProvider>
   );

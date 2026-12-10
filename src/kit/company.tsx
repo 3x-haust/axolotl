@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import styled from "styled-components";
 
 import { ease } from "../design/foundation";
+import { Link } from "../router";
+import { useConsent } from "./consent";
 
 import type { Text } from "./types";
 
@@ -106,7 +108,13 @@ export function SiteFooter({
         <Bottom>
           <Legal lang={lang} />
           <End>
-            {aside}
+            <Policies>
+              <Link href="/privacy">{lang === "ko" ? "개인정보처리방침" : "Privacy policy"}</Link>
+              <button type="button" onClick={() => useConsent.getState().reopen()}>
+                {lang === "ko" ? "분석 설정" : "Analytics settings"}
+              </button>
+              {aside}
+            </Policies>
             <span>© 2026 Axolotl{lang === "ko" ? ". 모든 권리 보유." : ". All rights reserved."}</span>
           </End>
         </Bottom>
@@ -323,6 +331,32 @@ const LegalText = styled.div`
   && a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+`;
+
+const Policies = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 16px;
+  && a,
+  && button {
+    margin: 0;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    opacity: 0.8;
+    cursor: pointer;
+  }
+  && a:hover,
+  && button:hover {
+    opacity: 1;
+  }
+  @media (max-width: 960px) {
+    justify-content: flex-start;
   }
 `;
 
