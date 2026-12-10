@@ -23,7 +23,7 @@ const granted = () => useConsent.getState().choice === "granted";
 
 function apply(posthog: PostHog) {
   if (granted()) posthog.opt_in_capturing({ captureEventName: false });
-  else posthog.opt_out_capturing();
+  else if (posthog.has_opted_in_capturing()) posthog.opt_out_capturing();
 }
 
 function load() {
