@@ -25,6 +25,7 @@ export type ProjectManifest = {
     rest: Text;
     status: Text;
     shot: { light: string; dark: string; width: number; height: number };
+    stage?: { light: string; dark: string };
   };
   links?: { path: string; label: Text }[];
   pages: ProjectPage[];

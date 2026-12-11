@@ -39,7 +39,7 @@ function ProjectCard({ project: p }: { project: ProjectManifest }) {
   const shotY = useTransform(scrollYProgress, [0, 1], [60, -40]);
   const { shot } = p.card;
   return (
-    <Card ref={card} href={p.mount} whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 300, damping: 26 }}>
+    <Card ref={card} href={p.mount} $stage={p.card.stage} whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 300, damping: 26 }}>
       <Text>
         <App>
           <img src={projectAsset(p.id, p.icon.svg)} alt="" />
@@ -75,12 +75,12 @@ const Section = styled.section`
   padding-bottom: 120px;
 `;
 
-const Card = styled(MotionLink)`
+const Card = styled(MotionLink)<{ $stage?: { light: string; dark: string } }>`
   display: grid;
   grid-template-columns: minmax(300px, 0.75fr) minmax(0, 1.25fr);
   min-height: 560px;
   border-radius: 28px;
-  background: ${(p) => p.theme.stage};
+  background: ${(p) => p.$stage?.[p.theme.scheme] ?? p.theme.stage};
   overflow: hidden;
   @media (max-width: 900px) {
     grid-template-columns: 1fr;

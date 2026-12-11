@@ -38,7 +38,7 @@ A project folder must contain:
 
 | Path | What |
 | --- | --- |
-| `project.json` | `id`, `name`, `mount` (for example `/presto`), `color`, `icon`, `card` (the company-page card), `links` (footer), `pages` (path, title, description, image, imageAlt, schema; ko/en) |
+| `project.json` | `id`, `name`, `mount` (for example `/presto`), `color`, `icon`, `card` (the company-page card; `card.stage` sets its background per colour mode, otherwise the company gradient), `links` (footer), `pages` (path, title, description, image, imageAlt, schema; ko/en) |
 | `src/index.tsx` | `export const routes: ProjectRoutes`, a map from the path under the mount (`""` is the first page) to a component |
 | `public/` | Static files, served at `/projects/<id>/` (icons, share images, card shots) |
 
@@ -56,6 +56,10 @@ Project code imports shared pieces only from `@axolotl/kit` (`src/kit/`). That i
 - the `ProjectManifest` and `ProjectRoutes` types.
 
 React, styled-components and motion come from this site. Each project keeps its own design tokens in its repo (Presto: `site/src/design.ts`), built on the foundation. It must follow the user's colour choice (`useTheme().scheme`), not the media query.
+
+Each product page looks like its own product, not a copy of another one (Ondra is built like its canvas, Presto like its vault). Only the footer and the consent dialog are shared.
+
+The company-page card keeps one shape for every product: the company gradient's layout (one colour spreading from the bottom left, another from the top right, a soft three-stop wash underneath), recoloured per product in `card.stage`, light and dark. Pick colours from the product's own palette and keep them pastel. Presto uses mint and lavender (the default); Ondra uses blue and peach.
 
 ## 3. Company tokens: `src/design/axolotl.ts`
 
