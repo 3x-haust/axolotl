@@ -62,7 +62,21 @@ React, styled-components and motion come from this site. Each project keeps its 
 
 Each product page looks like its own product, not a copy of another one (Ondra is built like its canvas, Presto like its vault). Only the footer and the consent dialog are shared.
 
-The company-page card keeps one shape for every product: the company gradient's layout (one colour spreading from the bottom left, another from the top right, a soft three-stop wash underneath), recoloured per product in `card.stage`, light and dark. Pick colours from the product's own palette and keep them pastel. Presto uses mint and lavender (the default); Ondra uses blue and peach.
+Pages must not share a template. The default every agent falls into is: off-white page, bold sans headline on the left, grey paragraph, pill buttons, an illustration on the right. Don't. Each page picks its own answer on every axis below and no two products pick the same set:
+- Typeface: system families only, but different ones: `ui-sans-serif`/SF, `ui-serif` (New York), `ui-rounded` (SF Rounded), `ui-monospace` (SF Mono).
+- Page colour: light paper, white, near-black, or the product's own colour filling the page.
+- Layout: full-bleed media, type-only, document/editorial grid, an app surface that is the page.
+- Signature: one interaction only this product would have (Orbit's ring opens where you click; tavi types itself).
+
+The company-page card keeps one shape for every product: the company gradient's layout (one colour spreading from the bottom left, another from the top right, a soft three-stop wash underneath), recoloured per product in `card.stage`, light and dark. Copy the layout and stops exactly; change only the two colours. No extra layers, grids or patterns. How to pick them:
+
+1. Main colour (bottom left): the product's own colour, from its icon or logo (Ondra: the blue of its logo dot).
+2. Partner colour (top right): goes with the main colour and doesn't repeat another product's pair. Taken so far: Presto mint + lavender (the default), Ondra blue + peach.
+3. Light: both pastel, very light and low in saturation, so the company ink stays easy to read. The wash underneath mixes the two very faintly.
+4. Dark: the same two colours at 20–30% alpha over a near-black wash.
+5. Shoot 2–3 candidates next to the Presto card, light and dark, and pick by looking.
+
+Card shots (`card.shot`) are 2x for retina: 2160px wide.
 
 ## 3. Company tokens: `src/design/axolotl.ts`
 
@@ -74,7 +88,7 @@ The company-page card keeps one shape for every product: the company gradient's 
 
 Avoid:
 - coloured side bars or thick coloured top borders on cards. Use dots or background tone;
-- AI-sounding copy. Write short, plain sentences with concrete examples.
+- AI-sounding copy. Follow `COPY.md`.
 
 ## 4. Head, icons and link previews
 

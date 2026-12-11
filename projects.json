@@ -10,5 +10,41 @@
     "repo": "3x-haust/ondra",
     "dir": "site",
     "ref": "c46259a6459e1f3c360060dfcb29e8ab4d8b4756"
+  },
+  {
+    "id": "orbit",
+    "repo": "3x-haust/Orbit",
+    "dir": "site",
+    "ref": "29361c3643dae9ab1657d4bde08980b3645cc360"
+  },
+  {
+    "id": "tavi",
+    "repo": "3x-haust/tavi",
+    "dir": "site",
+    "ref": "main"
+  },
+  {
+    "id": "wallpaper",
+    "repo": "3x-haust/workshop-wallpaper-bridge",
+    "dir": "site",
+    "ref": "main"
+  },
+  {
+    "id": "oh-my-design",
+    "repo": "3x-haust/oh-my-design",
+    "dir": "site",
+    "ref": "main"
+  },
+  {
+    "id": "mimikyu",
+    "repo": "3x-haust/Mimikyu",
+    "dir": "site",
+    "ref": "41c454fea98509c5896c6a0af28afc893b5a618f"
+  },
+  {
+    "id": "gitdb",
+    "repo": "3x-haust/gitdb",
+    "dir": "web",
+    "ref": "a57c4285450964420fab51cc8a7e5158c11add85"
   }
 ]
