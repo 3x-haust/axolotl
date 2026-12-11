@@ -10,6 +10,10 @@ How every page on axolotl.zip talks. Presto and Ondra are the reference: read th
 - One idea per sentence. Most sentences fit on one line on a phone.
 - English is its own copy, written for an English reader, not a translation. Short, plain, no hype words.
 
+## Start from the maker's pitch
+
+Before writing, collect how the maker already sells it: their Threads posts (@3xhaust_, the ones with most likes first), the README tagline, the GitHub description, release notes. The headline carries that pitch in 해요체; don't invent a new angle. If the maker already has a short name for it (oh-my-design: 「사람처럼 디자인하는 AI」), use that phrase as the headline as is, and lead the page with the feature the maker calls the main one. Example: Orbit's pitch is "you don't need a bunch of utility apps", so the headline is about that, not about a quiet menu bar.
+
 ## Headlines
 
 A headline is a small relief, not a definition.

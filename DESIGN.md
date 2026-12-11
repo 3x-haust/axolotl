@@ -68,6 +68,8 @@ Pages must not share a template. The default every agent falls into is: off-whit
 - Layout: full-bleed media, type-only, document/editorial grid, an app surface that is the page.
 - Signature: one interaction only this product would have (Orbit's ring opens where you click; tavi types itself).
 
+The signature must not get in the way. One focal point per screen, a clear order (headline, then the proof, then details), and no effect that follows the pointer across the whole page or repeats in every section. A concept that makes the page annoying to read has failed, however clever it is.
+
 The company-page card keeps one shape for every product: the company gradient's layout (one colour spreading from the bottom left, another from the top right, a soft three-stop wash underneath), recoloured per product in `card.stage`, light and dark. Copy the layout and stops exactly; change only the two colours. No extra layers, grids or patterns. How to pick them:
 
 1. Main colour (bottom left): the product's own colour, from its icon or logo (Ondra: the blue of its logo dot).

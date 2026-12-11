@@ -16,7 +16,7 @@ A product page lives in the product's repo (`site/`, or another folder when `sit
 
 ## 2. Learn the product
 
-Read the README (both languages), docs, release notes and the source that backs each claim. Write down: who it is for, the one annoying moment it removes, 3–6 real features, install steps, requirements, licence, real numbers with their source file. Never invent features, numbers, quotes or download links. Check repo images for personal data (phone numbers, birthdays, names, other people's art) before using them.
+Read the maker's own pitch first: their Threads posts about it (Aside u0 browser, @3xhaust_; most-liked first), the README tagline and the GitHub description. Then the README (both languages), docs, release notes and the source that backs each claim. Write down: who it is for, the one annoying moment it removes, 3–6 real features, install steps, requirements, licence, real numbers with their source file. Never invent features, numbers, quotes or download links. Check repo images for personal data (phone numbers, birthdays, names, other people's art) before using them.
 
 ## 3. Design
 
