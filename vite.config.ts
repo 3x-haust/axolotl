@@ -20,7 +20,7 @@ function readManifests(): ProjectManifest[] {
     .map((file) => JSON.parse(readFileSync(file, "utf8")));
 }
 
-const types: Record<string, string> = { ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg" };
+const types: Record<string, string> = { ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".jpg": "image/jpeg", ".gif": "image/gif", ".mp4": "video/mp4", ".webm": "video/webm" };
 
 function sitePlugin(): Plugin {
   let outDir = "dist";

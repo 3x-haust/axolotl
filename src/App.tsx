@@ -5,9 +5,7 @@ import styled, { ThemeProvider, createGlobalStyle } from "styled-components";
 import { Footer } from "./components/Footer";
 import { ConsentBanner } from "./components/Consent";
 import { Header } from "./components/Header";
-import { Intro } from "./components/Intro";
 import { Privacy } from "./components/Privacy";
-import { Ways } from "./components/Ways";
 import { Work } from "./components/Work";
 import { trackClicks, trackPage } from "./analytics";
 import { FirstView } from "./handover";
@@ -72,9 +70,7 @@ export function App() {
           <>
             <Header />
             <Main>
-              <Intro />
               <Work />
-              <Ways />
             </Main>
             <Footer />
           </>

@@ -20,12 +20,6 @@ export function Work() {
           <ProjectCard project={p} />
         </Reveal>
       ))}
-      <Reveal delay={0.1}>
-        <Next>
-          <Label as="p">{t.work.nextLabel}</Label>
-          <p>{t.work.next}</p>
-        </Next>
-      </Reveal>
     </Section>
   );
 }
@@ -72,7 +66,10 @@ function ProjectCard({ project: p }: { project: ProjectManifest }) {
 const Section = styled.section`
   display: grid;
   gap: 20px;
-  padding-bottom: 120px;
+  padding: 56px 0 120px;
+  @media (max-width: 900px) {
+    padding-top: 32px;
+  }
 `;
 
 const Card = styled(MotionLink)<{ $stage?: { light: string; dark: string } }>`
@@ -175,13 +172,3 @@ const Shot = styled.div`
   }
 `;
 
-const Next = styled.div`
-  display: flex;
-  gap: 24px;
-  align-items: baseline;
-  margin-top: 12px;
-  padding: 24px 4px 0;
-  border-top: 1px solid ${(p) => p.theme.line};
-  color: ${(p) => p.theme.ink2};
-  font-size: 15px;
-`;
