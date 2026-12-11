@@ -38,7 +38,7 @@ A project folder must contain:
 
 | Path | What |
 | --- | --- |
-| `project.json` | `id`, `name`, `mount` (for example `/presto`), `color`, `icon`, `card` (the company-page card; `card.stage` sets its background per colour mode, otherwise the company gradient), `links` (footer), `pages` (path, title, description, image, imageAlt, schema; ko/en) |
+| `project.json` | `id`, `name`, `mount` (for example `/presto`), `color`, `icon`, `card` (the company-page card; `card.stage` sets its background per colour mode, otherwise the company gradient), `links` (footer), `pages` (path, title, description, image (one file, or `[ko, en]`), imageAlt, schema; ko/en). Every page also has an English address, `?lang=en`, with its own share card |
 | `src/index.tsx` | `export const routes: ProjectRoutes`, a map from the path under the mount (`""` is the first page) to a component |
 | `public/` | Static files, served at `/projects/<id>/` (icons, share images, card shots) |
 

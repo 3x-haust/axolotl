@@ -32,9 +32,8 @@ const schemes = [
   ["light", false],
   ["dark", true],
 ];
-const FALLBACK = "ko.system.light";
 
-const pick = `(()=>{var d=document.documentElement,p={};try{p=JSON.parse(localStorage.getItem("axolotl-prefs")).state||{}}catch(e){}var m=p.mode||"system",l=p.lang||(navigator.language.startsWith("ko")?"ko":"en"),s=m=="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;d.lang=l;d.style.colorScheme=s;d.dataset.pre=l+"."+m+"."+s})()`;
+const pick = `(()=>{var d=document.documentElement,p={};try{p=JSON.parse(localStorage.getItem("axolotl-prefs")).state||{}}catch(e){}var q=new URLSearchParams(location.search).get("lang"),m=p.mode||"system",l=q=="ko"||q=="en"?q:p.lang||(navigator.language.startsWith("ko")?"ko":"en"),s=m=="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;d.lang=l;d.style.colorScheme=s;d.dataset.pre=l+"."+m+"."+s})()`;
 const place = `(()=>{var d=document.documentElement,k=d.dataset.pre,t=k&&document.querySelector('script[data-keys~="'+k+'"]');delete d.dataset.pre;if(t)document.getElementById("root").innerHTML=t.textContent})()`;
 
 const still = (html) =>
@@ -53,24 +52,26 @@ for (const { path, project: id } of pages) {
       variants.set(markup, [...(variants.get(markup) ?? []), key]);
     }
   }
-  const file = join(dist, path, "index.html");
-  const page = readFileSync(file, "utf8");
-  if (!page.includes('<div id="root"></div>')) throw new Error(`no empty root in ${path}`);
   const project = id && Object.entries(manifest).find(([, m]) => m.src === `projects/${id}/src/index.tsx`);
   const preload = project
     ? [...chunks(project[0])].filter((key) => !loaded.has(key)).map((key) => `<link rel="modulepreload" crossorigin href="/${manifest[key].file}">`)
     : [];
-  const fallback = [...variants].find(([, keys]) => keys.includes(FALLBACK))[0];
-  const body = [
-    '<div id="root"></div>',
-    ...[...variants].map(([markup, keys]) => `<script type="text/x-prerender" data-keys="${keys.join(" ")}">${markup}</script>`),
-    `<script>${place}</script>`,
-    `<noscript>${fallback}</noscript>`,
-  ].join("\n");
-  const html = page
-    .replace("</head>", `${preload.join("\n")}${preload.length ? "\n" : ""}<script>${pick}</script>\n</head>`)
-    .replace('<div id="root"></div>', () => body);
-  writeFileSync(file, html);
+  for (const [name, lang] of [["index.html", "ko"], ["index.en.html", "en"]]) {
+    const file = join(dist, path, name);
+    const page = readFileSync(file, "utf8");
+    if (!page.includes('<div id="root"></div>')) throw new Error(`no empty root in ${path}/${name}`);
+    const fallback = [...variants].find(([, keys]) => keys.includes(`${lang}.system.light`))[0];
+    const body = [
+      '<div id="root"></div>',
+      ...[...variants].map(([markup, keys]) => `<script type="text/x-prerender" data-keys="${keys.join(" ")}">${markup}</script>`),
+      `<script>${place}</script>`,
+      `<noscript>${fallback}</noscript>`,
+    ].join("\n");
+    const html = page
+      .replace("</head>", `${preload.join("\n")}${preload.length ? "\n" : ""}<script>${pick}</script>\n</head>`)
+      .replace('<div id="root"></div>', () => body);
+    writeFileSync(file, html);
+  }
   console.log(`prerendered ${path}: ${variants.size} variants`);
 }
 

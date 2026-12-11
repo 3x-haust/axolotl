@@ -13,14 +13,20 @@ type Prefs = {
 
 const next: Record<Mode, Mode> = { system: "light", light: "dark", dark: "system" };
 
+const asked = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("lang");
+const linked: Lang | null = asked === "ko" || asked === "en" ? asked : null;
+
 export const usePrefs = create<Prefs>()(
   persist(
     (set) => ({
       mode: "system",
-      lang: typeof navigator === "undefined" || navigator.language.startsWith("ko") ? "ko" : "en",
+      lang: linked ?? (typeof navigator === "undefined" || navigator.language.startsWith("ko") ? "ko" : "en"),
       cycleMode: () => set((s) => ({ mode: next[s.mode] })),
       setLang: (lang) => set({ lang }),
     }),
-    { name: "axolotl-prefs" },
+    {
+      name: "axolotl-prefs",
+      merge: (stored, current) => ({ ...current, ...(stored as Partial<Prefs>), ...(linked ? { lang: linked } : {}) }),
+    },
   ),
 );

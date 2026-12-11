@@ -118,11 +118,17 @@ createServer((req, res) => {
   } catch {}
   if (pathname.length > 1 && pathname.endsWith("/")) {
     res.statusCode = 301;
-    res.setHeader("Location", pathname.replace(/\/+$/, "") || "/");
+    res.setHeader("Location", (pathname.replace(/\/+$/, "") || "/") + (req.url?.includes("?") ? req.url.slice(req.url.indexOf("?")) : ""));
     res.end();
     return;
   }
-  const file = find(pathname);
+  let lang = "";
+  try {
+    lang = new URL(req.url || "/", "http://x").searchParams.get("lang") || "";
+  } catch {}
+  const found = find(pathname);
+  const english = lang === "en" && found && found.endsWith("index.html") ? found.replace(/index\.html$/, "index.en.html") : "";
+  const file = english && existsSync(english) ? english : found;
   if (file) send(req, res, file);
   else if (extname(pathname)) {
     res.statusCode = 404;
