@@ -21,19 +21,19 @@
     "id": "tavi",
     "repo": "3x-haust/tavi",
     "dir": "site",
-    "ref": "main"
+    "ref": "930bc3fa47e7af00ae210524ced345a122dc4f2f"
   },
   {
     "id": "wallpaper",
     "repo": "3x-haust/workshop-wallpaper-bridge",
     "dir": "site",
-    "ref": "main"
+    "ref": "18a17b168224837e8cbcbb04cad70988f8971917"
   },
   {
     "id": "oh-my-design",
     "repo": "3x-haust/oh-my-design",
     "dir": "site",
-    "ref": "main"
+    "ref": "df61a2087cc18eb3a13e74c74a35d6c866680a0b"
   },
   {
     "id": "mimikyu",
