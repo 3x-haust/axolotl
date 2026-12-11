@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "node scripts/projects.mjs && vite",
     "typecheck": "node scripts/projects.mjs && tsc --noEmit",
-    "build": "node scripts/projects.mjs && tsc --noEmit && vite build && node server/link.mjs",
+    "build": "node scripts/projects.mjs && tsc --noEmit && vite build && node scripts/prerender.mjs && node server/link.mjs",
     "preview": "vite preview",
     "start": "serve dist",
     "assets": "node scripts/brand-assets.mjs",

@@ -24,10 +24,12 @@ const types: Record<string, string> = { ".png": "image/png", ".svg": "image/svg+
 
 function sitePlugin(): Plugin {
   let outDir = "dist";
+  let ssr = false;
   return {
     name: "axolotl-site",
     configResolved(config) {
       outDir = join(config.root, config.build.outDir);
+      ssr = Boolean(config.build.ssr);
     },
     configureServer(server) {
       server.middlewares.use("/projects", (req, res, next) => {
@@ -48,6 +50,7 @@ function sitePlugin(): Plugin {
       },
     },
     closeBundle() {
+      if (ssr) return;
       const manifests = readManifests();
       const site = createSite(manifests);
       for (const m of manifests) {
@@ -84,5 +87,5 @@ export default defineConfig({
     preserveSymlinks: true,
     dedupe: ["react", "react-dom", "styled-components", "motion", "zustand"],
   },
-  build: { outDir: "dist", assetsInlineLimit: 0 },
+  build: { outDir: "dist", assetsInlineLimit: 0, manifest: true },
 });

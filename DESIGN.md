@@ -77,6 +77,16 @@ Avoid:
 
 `src/site.ts` turns the company page and every project manifest into a page list. At build time, `vite.config.ts` writes `dist/<path>/index.html` with that page's own head, copies each project's `public/` to `dist/projects/<id>/`, and writes `sitemap.xml` and `robots.txt`. In the browser, `src/head.ts` swaps the title, icon and meta tags when you move between pages. Company icons and share images come from `npm run assets` (`scripts/brand-assets.mjs`).
 
+## 5. Prerendered pages
+
+So a page shows before its JavaScript arrives, `scripts/prerender.mjs` (run by `build`) renders every page in Node and puts the result in its HTML. Each page holds one copy per language and colour (and per mode button on the company page); a small script in the head picks the one that matches the visitor's saved choice or system setting. When the app starts it draws the same page over it.
+
+- What is on screen when the app starts stays still. Entrance animations play on later page changes, and scroll reveals still play for anything below the first screen.
+- Videos are prerendered with their poster only, so nothing downloads twice.
+- A project's chunk is preloaded in its page's HTML.
+
+For project code this means: don't touch `window`, `document`, `localStorage` or `navigator` when a module loads or while rendering. Read them in effects. A page that can't render in Node fails the build.
+
 ## Serving
 
 The deploy platform starts the site with `serve -s dist`, which would send every path to the root page. `server/link.mjs` (run after the build) swaps in `server/serve.mjs`, which:

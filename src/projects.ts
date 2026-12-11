@@ -14,7 +14,15 @@ const loaders = new Map(
 
 export const projects = site.projects;
 
-export const loadProject = (id: string) => loaders.get(id)!();
+const loaded = new Map<string, Entry>();
+
+export const loadProject = (id: string) =>
+  loaders.get(id)!().then((entry) => {
+    loaded.set(id, entry);
+    return entry;
+  });
+
+export const loadedProject = (id: string) => loaded.get(id);
 
 export const projectAt = (path: string) => projects.find((p) => path === p.mount || path.startsWith(`${p.mount}/`));
 

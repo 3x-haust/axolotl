@@ -12,6 +12,7 @@ export const enabled = () => import.meta.env.PROD && location.hostname === "axol
 let wake = () => {};
 const ready = new Promise<void>((resolve) => {
   wake = resolve;
+  if (typeof document === "undefined") return;
   const later = () =>
     "requestIdleCallback" in window ? requestIdleCallback(() => resolve(), { timeout: 4000 }) : setTimeout(resolve, 1500);
   if (document.readyState === "complete") later();

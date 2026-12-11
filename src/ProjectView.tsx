@@ -1,23 +1,24 @@
-import { lazy, type ComponentType, type LazyExoticComponent } from "react";
+import { lazy, type ComponentType } from "react";
 
-import type { ProjectManifest } from "./kit/types";
-import { loadProject } from "./projects";
+import type { ProjectManifest, ProjectRoutes } from "./kit/types";
+import { loadProject, loadedProject } from "./projects";
 
 type View = ComponentType<{ sub: string }>;
 
-const views = new Map<string, LazyExoticComponent<View>>();
+const views = new Map<string, View>();
+
+const pick =
+  (routes: ProjectRoutes): View =>
+  ({ sub }) => {
+    const Page = routes[sub] ?? routes[""];
+    return <Page />;
+  };
 
 function viewFor(id: string) {
   let view = views.get(id);
   if (!view) {
-    view = lazy(() =>
-      loadProject(id).then(({ routes }) => ({
-        default: ({ sub }: { sub: string }) => {
-          const Page = routes[sub] ?? routes[""];
-          return <Page />;
-        },
-      })),
-    );
+    const entry = loadedProject(id);
+    view = entry ? pick(entry.routes) : lazy(() => loadProject(id).then(({ routes }) => ({ default: pick(routes) })));
     views.set(id, view);
   }
   return view;
