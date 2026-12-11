@@ -3,9 +3,10 @@ import styled from "styled-components";
 
 import lockupBlack from "../assets/lockup-black.png";
 import lockupWhite from "../assets/lockup-white.png";
+import { projects } from "../projects";
 import { Link } from "../router";
 import { usePrefs } from "../store";
-import { useCopy, usePick } from "./ui";
+import { Pill, useCopy, usePick } from "./ui";
 import { ease } from "../design/foundation";
 
 export function Header() {
@@ -27,6 +28,11 @@ export function Header() {
         <Toggle type="button" onClick={cycleMode} aria-label={t.mode[mode]} title={t.mode[mode]}>
           <ModeIcon mode={mode} />
         </Toggle>
+        {projects[0] && (
+          <Pill as={Link} href={projects[0].mount}>
+            {projects[0].name}
+          </Pill>
+        )}
       </Nav>
     </Bar>
   );
@@ -77,6 +83,12 @@ const Nav = styled.nav`
   align-items: center;
   gap: 4px;
   font-size: 14.5px;
+  ${Pill} {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 14.5px;
+    margin-left: 6px;
+  }
 `;
 
 const NavLink = styled(Link)`

@@ -1,88 +1,75 @@
 import { motion } from "motion/react";
 import styled from "styled-components";
 
-import { motionPresets } from "../design/foundation";
-import { projects } from "../projects";
-import { useCopy } from "./ui";
+import symbolBlack from "../assets/symbol-black.png";
+import symbolWhite from "../assets/symbol-white.png";
+import { useCopy, usePick } from "./ui";
+import { ease } from "../design/foundation";
 
 export function Intro() {
   const t = useCopy();
+  const pick = usePick();
 
   return (
     <Section>
-      <Title>
-        {t.intro.title.map((line, i) => (
-          <motion.span key={line} {...motionPresets.enter(i)}>
-            {line}
-          </motion.span>
-        ))}
+      <Title
+        initial={{ opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.15, ease: ease }}
+      >
+        <Lead>{t.intro.lead}</Lead> {t.intro.rest}
       </Title>
-      <Side {...motionPresets.enter(2)}>
-        <Body>{t.intro.body}</Body>
-        <Meta>
-          <span>{t.intro.count(projects.length)}</span>
-          <span>{t.intro.since}</span>
-        </Meta>
-      </Side>
+      <Mark
+        src={pick(symbolBlack, symbolWhite)}
+        width={505}
+        height={509}
+        alt=""
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 0.07, scale: 1 }}
+        transition={{ duration: 1.4, ease: "easeOut" }}
+      />
     </Section>
   );
 }
 
 const Section = styled.section`
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
-  gap: 48px 72px;
   align-items: end;
-  padding: clamp(72px, 11vw, 150px) 0 clamp(56px, 7vw, 96px);
-  @media (max-width: 960px) {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  min-height: min(72vh, 640px);
+  padding: 80px 0 96px;
+  @media (max-width: 900px) {
+    min-height: 0;
+    padding: 72px 0 80px;
   }
 `;
 
-const Title = styled.h1`
-  display: grid;
+const Title = styled(motion.h1)`
+  position: relative;
+  z-index: 1;
+  max-width: 19em;
   font-family: ${(p) => p.theme.display};
-  font-size: clamp(38px, 5.4vw, 76px);
-  line-height: 1.12;
-  letter-spacing: -0.04em;
-  font-weight: 650;
-  span {
-    display: block;
-  }
-  :lang(ko) & {
-    line-height: 1.22;
-    letter-spacing: -0.035em;
-  }
+  font-size: clamp(28px, 3.4vw, 46px);
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  color: ${(p) => p.theme.ink3};
 `;
 
-const Side = styled(motion.div)`
-  display: grid;
-  gap: 22px;
-  padding-bottom: 8px;
-`;
-
-const Body = styled.p`
-  max-width: 26em;
-  font-size: 17px;
-  line-height: 1.65;
+const Lead = styled.span`
   color: ${(p) => p.theme.ink};
 `;
 
-const Meta = styled.p`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  font-size: 14px;
-  color: ${(p) => p.theme.ink2};
-  span:first-child::before {
-    content: "";
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    margin-right: 8px;
-    border-radius: 50%;
-    background: ${(p) => p.theme.ok};
-    vertical-align: 1px;
+const Mark = styled(motion.img)`
+  position: absolute;
+  right: -2%;
+  top: 4%;
+  width: min(46vw, 560px);
+  transform: rotate(-8deg);
+  pointer-events: none;
+  @media (max-width: 900px) {
+    width: 70vw;
+    top: 0;
   }
 `;
