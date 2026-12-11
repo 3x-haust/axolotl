@@ -85,7 +85,8 @@ export function trackClicks() {
       wake();
       const href = a.getAttribute("href") || "";
       const label = a.textContent?.trim().slice(0, 40);
-      if (/security\/advisories\/new/.test(href)) track("security_report_click", { label });
+      if (a.dataset.download) track("download_click", { label, platform: a.dataset.download, href });
+      else if (/security\/advisories\/new/.test(href)) track("security_report_click", { label });
       else if (/github\.com/.test(href)) track("github_click", { href, label });
       else if (href.endsWith("#download")) track("download_click", { label });
       else if (a.dataset.track) track(a.dataset.track, { href, label });
