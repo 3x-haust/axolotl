@@ -9,23 +9,18 @@ const ko = {
   work: {
     label: "만드는 것",
     more: "자세히 보기",
-    nextLabel: "다음",
-    next: "다음 것도 만들고 있어요. 나오면 여기 올릴게요.",
+    next: "다음 것도 만들고 있어요. 나오면 이 아래에 올릴게요.",
   },
   ways: {
     label: "일하는 방식",
     items: [
-      ["한 가지 일만 해요.", "프로그램 하나가 맡는 일은 하나예요. 기능을 하나 더 넣을지 고민될 때는 대개 빼요."],
-      ["서버는 꼭 필요할 때만 둬요.", "서버 없이 되는 일이면 서버를 두지 않아요. 데이터는 쓰는 사람의 기기와 폴더에 있고, 코드는 공개해요."],
-      ["마지막 확인은 사람이 해요.", "AI 에이전트가 일을 거들 때도 돈이나 계정이 걸린 일은 사람에게 먼저 물어보게 만들어요."],
+      ["프로그램 하나에는 일 하나만 맡겨요.", "기능을 하나 더 넣을지 고민되면 대개 빼요."],
+      ["서버 없이 되는 일이면 서버를 두지 않아요.", "데이터는 쓰는 분의 기기와 폴더에 두고, 코드는 공개해요."],
+      ["마지막 확인은 사람이 해요.", "AI 에이전트가 일을 거들어도, 돈이나 계정이 걸린 일은 사람에게 먼저 물어보게 만들어요."],
     ] as [string, string][],
+    sign: "유성윤 드림",
   },
-  facts: [
-    ["상호", "아홀로틀 (Axolotl)"],
-    ["하는 일", "소프트웨어 개발"],
-    ["시작", "2026년 11월"],
-    ["곳", "대한민국"],
-  ] as [string, string][],
+  facts: "아홀로틀 (Axolotl) · 소프트웨어 개발 · 2026년 11월 시작 · 대한민국",
   mode: { system: "시스템", light: "밝게", dark: "어둡게" },
 };
 
@@ -38,23 +33,18 @@ const en: typeof ko = {
   work: {
     label: "What we make",
     more: "Learn more",
-    nextLabel: "Next",
-    next: "We're building the next one. It will show up here.",
+    next: "The next one is on the bench. It will show up right here.",
   },
   ways: {
     label: "How we work",
     items: [
-      ["One job each.", "Each program does one thing. When we're unsure about adding a feature, we usually leave it out."],
-      ["Servers only when needed.", "If something works without a server, we don't add one. Your data stays on your devices and in your folders, and the code is public."],
+      ["Each program gets one job.", "When I'm not sure about a feature, I usually leave it out."],
+      ["If it works without a server, there isn't one.", "Your data stays on your own devices and folders, and the code is public."],
       ["A person checks last.", "When an AI agent helps out, anything that touches money or accounts asks a person first."],
     ],
+    sign: "Sungyun Lyu",
   },
-  facts: [
-    ["Name", "Axolotl (아홀로틀)"],
-    ["Field", "Software development"],
-    ["Since", "November 2026"],
-    ["Based in", "South Korea"],
-  ],
+  facts: "Axolotl (아홀로틀) · Software development · Since November 2026 · South Korea",
   mode: { system: "System", light: "Light", dark: "Dark" },
 };
 

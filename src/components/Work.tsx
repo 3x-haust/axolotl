@@ -21,10 +21,7 @@ export function Work() {
         </Reveal>
       ))}
       <Reveal delay={0.1}>
-        <Next>
-          <Label as="p">{t.work.nextLabel}</Label>
-          <p>{t.work.next}</p>
-        </Next>
+        <Next>{t.work.next}</Next>
       </Reveal>
     </Section>
   );
@@ -175,13 +172,20 @@ const Shot = styled.div`
   }
 `;
 
-const Next = styled.div`
+const Next = styled.p`
   display: flex;
-  gap: 24px;
-  align-items: baseline;
-  margin-top: 12px;
-  padding: 24px 4px 0;
-  border-top: 1px solid ${(p) => p.theme.line};
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 0 4px;
   color: ${(p) => p.theme.ink2};
   font-size: 15px;
+  &::before {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px ${(p) => p.theme.ink3};
+  }
 `;
