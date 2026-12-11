@@ -11,14 +11,14 @@ const copy: Record<"ko" | "en", { title: string; lead: string; effective: string
   ko: {
     title: "개인정보처리방침",
     lead: "아홀로틀(Axolotl)이 axolotl.zip에서 어떤 정보를 왜 받고, 얼마나 두고, 어디로 보내는지 적었어요. Presto 앱은 아무 정보도 보내지 않아요.",
-    effective: "시행일 2026년 12월 10일",
+    effective: "시행일 2026년 12월 11일",
     settings: "분석 설정 바꾸기",
     sections: [
       {
         title: "1. 받는 정보",
         body: [
-          "누구에게나(동의와 관계없이) 받는 것: 본 페이지 주소, 들어온 곳(리퍼러), 브라우저·운영체제·기기 종류, 화면 크기, 다운로드·GitHub 링크를 누른 일. 쿠키나 브라우저 저장소를 쓰지 않고, 개인을 알아볼 수 없는 숫자로만 세요.",
-          "「분석 허용」을 고른 분에게서 더 받는 것: 누른 버튼·링크와 화면 속 위치, 스크롤한 정도(히트맵), 다시 온 방문을 구분하는 무작위 ID(쿠키와 브라우저 저장소에 저장).",
+          "누구에게나(동의와 관계없이) 받는 것: 본 페이지 주소, 들어온 곳(리퍼러와 링크의 utm 태그), 브라우저·운영체제·기기 종류, 화면 크기, 페이지를 어디까지 내려 봤는지, 다운로드·GitHub 링크를 누른 일, 소개 영상을 소리 켜고 재생한 일. 쿠키나 브라우저 저장소를 쓰지 않고, 개인을 알아볼 수 없는 숫자로만 세요.",
+          "「분석 허용」을 고른 분에게서 더 받는 것: 누른 버튼·링크와 화면 속 위치(히트맵), IP 주소로 짐작한 대략적인 지역(나라·도시), 다시 온 방문을 구분하는 무작위 ID(쿠키와 브라우저 저장소에 저장).",
           "받지 않는 것: 이름, 이메일, 입력한 글자, 화면 녹화. IP 주소는 저장하지 않아요.",
         ],
       },
@@ -67,14 +67,14 @@ const copy: Record<"ko" | "en", { title: string; lead: string; effective: string
   en: {
     title: "Privacy policy",
     lead: "What Axolotl (아홀로틀) collects on axolotl.zip, why, for how long, and where it goes. The Presto app sends nothing.",
-    effective: "Effective December 10, 2026",
+    effective: "Effective December 11, 2026",
     settings: "Change analytics settings",
     sections: [
       {
         title: "1. What we collect",
         body: [
-          "From everyone, with or without consent: the page you view, where you came from (referrer), browser, OS and device type, screen size, and clicks on download and GitHub links. No cookies or browser storage. These are counts that can't identify you.",
-          "Also, only if you choose “Allow”: which buttons and links you click and where they are on screen, how far you scroll (heatmaps), and a random ID that tells repeat visits apart, kept in a cookie and browser storage.",
+          "From everyone, with or without consent: the page you view, where you came from (referrer and the link's utm tags), browser, OS and device type, screen size, how far down the page you scroll, clicks on download and GitHub links, and playing the intro film with sound. No cookies or browser storage. These are counts that can't identify you.",
+          "Also, only if you choose “Allow”: which buttons and links you click and where they are on screen (heatmaps), your rough location (country and city, guessed from your IP address), and a random ID that tells repeat visits apart, kept in a cookie and browser storage.",
           "Never: your name, email, anything you type, or screen recordings. We don't store IP addresses.",
         ],
       },

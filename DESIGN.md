@@ -54,6 +54,9 @@ Project code imports shared pieces only from `@axolotl/kit` (`src/kit/`). That i
 - `usePrefs` (language, colour mode);
 - the foundation tokens and motion presets;
 - the `ProjectManifest` and `ProjectRoutes` types.
+- `trackFilm("play" | "complete")`, for an intro film played with sound and watched to the end.
+
+Analytics needs little from project code. Every event carries `product` (the project id, `axolotl` for the company pages) and `source` (where the visit came from: `threads`, `x`, `github`, `google`, `naver`, another site's host, `direct`; a link's `utm_source` wins over the referrer). A download link carries `data-download="mac" | "windows" | "linux" | "ios" | "android"` and is counted as `download_click`; a link to `https://github.com/...` is counted as `github_click`. Nothing else is counted without consent, so don't add events for other clicks.
 
 React, styled-components and motion come from this site. Each project keeps its own design tokens in its repo (Presto: `site/src/design.ts`), built on the foundation. It must follow the user's colour choice (`useTheme().scheme`), not the media query.
 
