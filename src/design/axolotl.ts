@@ -1,6 +1,11 @@
 import { fonts, type Scheme } from "./foundation";
 
-const shared = { font: fonts.text, display: fonts.display, mono: fonts.mono };
+const shared = {
+  font: fonts.text,
+  display: fonts.display,
+  mono: fonts.mono,
+  serif: `ui-serif, "New York", "Iowan Old Style", "Apple Garamond", Georgia, "Apple SD Gothic Neo", "Pretendard", serif`,
+};
 
 export type Theme = typeof shared & {
   scheme: Scheme;
@@ -23,8 +28,8 @@ export const light: Theme = {
   page: "#f4f4f1",
   card: "#ffffff",
   ink: "#141517",
-  ink2: "#74767c",
-  ink3: "#a3a5aa",
+  ink2: "#6b6d72",
+  ink3: "#a09f9b",
   line: "rgb(20 22 30 / 0.1)",
   pill: "#141517",
   pillInk: "#ffffff",
