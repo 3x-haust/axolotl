@@ -26,6 +26,14 @@ const types = {
   ".xml": "application/xml; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
   ".woff2": "font/woff2",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
+  ".avif": "image/avif",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".mp3": "audio/mpeg",
+  ".pdf": "application/pdf",
 };
 const text = new Set([".html", ".js", ".css", ".json", ".svg", ".xml", ".txt"]);
 const packed = new Map();
@@ -74,7 +82,26 @@ function send(req, res, file, status = 200) {
     res.end(req.method === "HEAD" ? undefined : body);
     return;
   }
-  res.setHeader("Content-Length", statSync(file).size);
+  const size = statSync(file).size;
+  res.setHeader("Accept-Ranges", "bytes");
+  const range = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || ""));
+  if (range && status === 200 && (range[1] || range[2])) {
+    const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+    if (start >= size || start > end) {
+      res.statusCode = 416;
+      res.setHeader("Content-Range", `bytes */${size}`);
+      res.end();
+      return;
+    }
+    res.statusCode = 206;
+    res.setHeader("Content-Range", `bytes ${start}-${end}/${size}`);
+    res.setHeader("Content-Length", end - start + 1);
+    if (req.method === "HEAD") res.end();
+    else createReadStream(file, { start, end }).pipe(res);
+    return;
+  }
+  res.setHeader("Content-Length", size);
   if (req.method === "HEAD") res.end();
   else createReadStream(file).pipe(res);
 }

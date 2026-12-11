@@ -1,5 +1,5 @@
 import { MotionConfig, motion } from "motion/react";
-import { Suspense, useEffect, useSyncExternalStore } from "react";
+import { Suspense, useEffect, useRef, useSyncExternalStore } from "react";
 import styled, { ThemeProvider, createGlobalStyle } from "styled-components";
 
 import { Footer } from "./components/Footer";
@@ -36,9 +36,13 @@ export function App() {
   const theme = scheme === "dark" ? dark : light;
   const path = useRoute((s) => s.path);
   const project = projectAt(path);
+  const firstPath = useRef(path);
   useHead(path, lang);
   useEffect(() => trackClicks(), []);
   useEffect(() => trackPage(path), [path]);
+  useEffect(() => {
+    if (path !== firstPath.current) firstPath.current = "";
+  }, [path]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -50,7 +54,7 @@ export function App() {
       <MotionConfig reducedMotion="user">
         <Global />
         <Suspense fallback={null}>
-        <motion.div key={path} {...motionPresets.page}>
+        <motion.div key={path} {...motionPresets.page} initial={path === firstPath.current ? false : motionPresets.page.initial}>
         {project ? (
           <ProjectView project={project} path={path} />
         ) : path === "/privacy" ? (

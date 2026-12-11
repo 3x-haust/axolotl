@@ -16,13 +16,13 @@ export const motionPresets = {
   rise: {
     initial: { opacity: 0, y: 24 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "0px 0px -80px 0px" },
-    transition: { duration: 0.7, ease },
+    viewport: { once: true, margin: "0px 0px -40px 0px" },
+    transition: { duration: 0.5, ease },
   },
   enter: (i = 0) => ({
     initial: { opacity: 0, y: 16 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay: 0.08 * i, ease },
+    transition: { duration: 0.5, delay: 0.06 * i, ease },
   }),
   item: (i = 0) => ({
     initial: { opacity: 0, y: 12 },
