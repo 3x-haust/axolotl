@@ -20,8 +20,6 @@ export function Header() {
         <Logo src={pick(lockupBlack, lockupWhite)} width={1856} height={508} alt="Axolotl" />
       </Link>
       <Nav>
-        <NavLink href="/#work">{t.nav.work}</NavLink>
-        <NavLink href="/#about">{t.nav.about}</NavLink>
         <Toggle type="button" onClick={() => setLang(lang === "ko" ? "en" : "ko")}>
           {lang === "ko" ? "EN" : "한국어"}
         </Toggle>
@@ -91,17 +89,6 @@ const Nav = styled.nav`
   }
 `;
 
-const NavLink = styled(Link)`
-  padding: 6px 12px;
-  border-radius: 999px;
-  color: ${(p) => p.theme.ink2};
-  &:hover {
-    color: ${(p) => p.theme.ink};
-  }
-  @media (max-width: 900px) {
-    display: none;
-  }
-`;
 
 const Toggle = styled.button`
   display: inline-grid;
