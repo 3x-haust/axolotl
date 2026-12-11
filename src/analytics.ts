@@ -1,26 +1,61 @@
 import type { PostHog } from "posthog-js";
 
 import { useConsent } from "./kit/consent";
+import { projectAt } from "./projects";
 
 const KEY = "phc_trC3zL55yPCdtqnrnAvX5fHV6aPt9iQJaNCvyFCkpFac";
 const HOST = "https://us.i.posthog.com";
 
 let client: Promise<PostHog | null> | null = null;
 
-export const enabled = () => import.meta.env.PROD && location.hostname === "axolotl.zip" && navigator.doNotTrack !== "1";
+export const enabled = () =>
+  typeof window !== "undefined" && import.meta.env.PROD && location.hostname === "axolotl.zip" && navigator.doNotTrack !== "1";
 
 let wake = () => {};
 const ready = new Promise<void>((resolve) => {
-  wake = resolve;
   if (typeof document === "undefined") return;
+  wake = resolve;
   const later = () =>
     "requestIdleCallback" in window ? requestIdleCallback(() => resolve(), { timeout: 4000 }) : setTimeout(resolve, 1500);
   if (document.readyState === "complete") later();
   else addEventListener("load", later, { once: true });
 });
 
-const BASIC = new Set(["$pageview", "$pageleave", "download_click", "github_click", "security_report_click", "analytics_consent"]);
+const BASIC = new Set(["$pageview", "$pageleave", "download_click", "github_click", "film_play", "film_complete", "analytics_consent"]);
 const granted = () => useConsent.getState().choice === "granted";
+
+const SOURCES: [string, RegExp][] = [
+  ["threads", /^threads$|(^|\.)threads\.(net|com)$/],
+  ["x", /^(x|twitter|t\.co)$|(^|\.)(x|twitter)\.com$/],
+  ["github", /^github$|(^|\.)github\.com$/],
+  ["google", /^google$|(^|\.)google\.[a-z.]+$/],
+  ["naver", /^naver$|(^|\.)naver\.com$/],
+];
+
+type Arrival = { source: string; utm: Record<string, string> };
+let arrival: Arrival | null = null;
+
+function arrived(): Arrival {
+  if (arrival) return arrival;
+  const query = new URLSearchParams(location.search);
+  const utm: Record<string, string> = {};
+  for (const key of ["utm_source", "utm_medium", "utm_campaign"]) {
+    const value = query.get(key);
+    if (value) utm[key] = value;
+  }
+  let host = "";
+  try {
+    host = new URL(document.referrer).hostname.replace(/^www\./, "");
+  } catch {
+    host = "";
+  }
+  const raw = (utm.utm_source || host).toLowerCase();
+  const source = !raw ? "direct" : !utm.utm_source && host === location.hostname ? "internal" : (SOURCES.find(([, re]) => re.test(raw))?.[0] ?? raw);
+  arrival = { source, utm };
+  return arrival;
+}
+
+const productAt = (path: string) => projectAt(path.replace(/\/+$/, "") || "/")?.id ?? "axolotl";
 
 function apply(posthog: PostHog) {
   if (granted()) posthog.opt_in_capturing({ captureEventName: false });
@@ -47,7 +82,12 @@ function load() {
               disable_surveys: true,
               advanced_disable_feature_flags: true,
               ip: false,
-              before_send: (event) => (!event || granted() || BASIC.has(event.event) || event.event.startsWith("social_") ? event : null),
+              before_send: (event) => {
+                if (!event || (!granted() && !BASIC.has(event.event))) return null;
+                event.properties.product ??= productAt(location.pathname);
+                event.properties.source ??= arrived().source;
+                return event;
+              },
             });
             apply(posthog);
             return posthog;
@@ -60,20 +100,31 @@ function load() {
 useConsent.subscribe((state, prev) => {
   if (state.choice === prev.choice || !state.choice || !enabled()) return;
   wake();
+  const props = { choice: state.choice, product: productAt(location.pathname), source: arrived().source };
   void load().then((posthog) => {
     if (!posthog) return;
     apply(posthog);
-    posthog.capture("analytics_consent", { choice: state.choice, path: location.pathname });
+    posthog.capture("analytics_consent", props);
   });
 });
 
-export function track(event: string, props: Record<string, unknown> = {}) {
+function track(event: string, props: Record<string, unknown> = {}) {
   if (!enabled()) return;
-  void load().then((ph) => ph?.capture(event, { ...props, path: location.pathname }));
+  const all = { product: productAt(location.pathname), source: arrived().source, ...props };
+  void load().then((posthog) => posthog?.capture(event, all));
 }
 
+let landed = false;
+
 export function trackPage(path: string) {
-  track("$pageview", { $current_url: location.origin + path });
+  if (!enabled()) return;
+  const { utm } = arrived();
+  track("$pageview", { $current_url: location.origin + path, $pathname: path, product: productAt(path), ...(landed ? {} : utm) });
+  landed = true;
+}
+
+export function trackFilm(step: "play" | "complete") {
+  track(`film_${step}`);
 }
 
 export function trackClicks() {
@@ -85,12 +136,8 @@ export function trackClicks() {
       if (!a) return;
       wake();
       const href = a.getAttribute("href") || "";
-      const label = a.textContent?.trim().slice(0, 40);
-      if (a.dataset.download) track("download_click", { label, platform: a.dataset.download, href });
-      else if (/security\/advisories\/new/.test(href)) track("security_report_click", { label });
-      else if (/github\.com/.test(href)) track("github_click", { href, label });
-      else if (href.endsWith("#download")) track("download_click", { label });
-      else if (a.dataset.track) track(a.dataset.track, { href, label });
+      if (a.dataset.download) track("download_click", { platform: a.dataset.download });
+      else if (/^https:\/\/github\.com\//.test(href)) track("github_click", { href });
     },
     { capture: true },
   );

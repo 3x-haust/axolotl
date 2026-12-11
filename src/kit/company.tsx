@@ -32,7 +32,7 @@ export function Socials({ className }: { className?: string }) {
     <SocialList className={className}>
       {socials.map((s) => (
         <li key={s.id}>
-          <a href={s.href} target="_blank" rel="noopener me" aria-label={`${s.label} ${s.handle}`} data-track={`social_${s.id}`}>
+          <a href={s.href} target="_blank" rel="noopener me" aria-label={`${s.label} ${s.handle}`}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d={s.path} />
             </svg>
