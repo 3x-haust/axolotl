@@ -17,7 +17,7 @@ export const usePrefs = create<Prefs>()(
   persist(
     (set) => ({
       mode: "system",
-      lang: navigator.language.startsWith("ko") ? "ko" : "en",
+      lang: typeof navigator === "undefined" || navigator.language.startsWith("ko") ? "ko" : "en",
       cycleMode: () => set((s) => ({ mode: next[s.mode] })),
       setLang: (lang) => set({ lang }),
     }),

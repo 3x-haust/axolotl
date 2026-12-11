@@ -7,9 +7,9 @@ type Route = {
   go: (to: string) => void;
 };
 
-const read = () => ({ path: location.pathname.replace(/\/+$/, "") || "/", hash: location.hash });
+const browser = typeof window !== "undefined";
 
-history.scrollRestoration = "manual";
+const read = () => (browser ? { path: location.pathname.replace(/\/+$/, "") || "/", hash: location.hash } : { path: "/", hash: "" });
 
 let saving = 0;
 function saveScroll() {
@@ -43,10 +43,6 @@ function restoreScroll(y: number) {
   restoring = requestAnimationFrame(step);
 }
 
-addEventListener("scroll", saveScroll, { passive: true });
-addEventListener("pagehide", () => history.replaceState({ ...history.state, y: Math.round(scrollY) }, ""));
-restoreScroll(history.state?.y ?? 0);
-
 export const useRoute = create<Route>()((set) => ({
   ...read(),
   go: (to) => {
@@ -65,10 +61,16 @@ export const useRoute = create<Route>()((set) => ({
   },
 }));
 
-window.addEventListener("popstate", (e) => {
-  useRoute.setState(read());
-  restoreScroll(e.state?.y ?? 0);
-});
+if (browser) {
+  history.scrollRestoration = "manual";
+  addEventListener("scroll", saveScroll, { passive: true });
+  addEventListener("pagehide", () => history.replaceState({ ...history.state, y: Math.round(scrollY) }, ""));
+  restoreScroll(history.state?.y ?? 0);
+  addEventListener("popstate", (e) => {
+    useRoute.setState(read());
+    restoreScroll(e.state?.y ?? 0);
+  });
+}
 
 export function Link({ href = "/", onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   const go = useRoute((s) => s.go);

@@ -10,6 +10,7 @@ import { Privacy } from "./components/Privacy";
 import { Ways } from "./components/Ways";
 import { Work } from "./components/Work";
 import { trackClicks, trackPage } from "./analytics";
+import { FirstView } from "./handover";
 import { useHead } from "./head";
 import { projectAt } from "./projects";
 import { ProjectView } from "./ProjectView";
@@ -18,15 +19,18 @@ import { usePrefs } from "./store";
 import { dark, light } from "./design/axolotl";
 import { motionPresets } from "./design/foundation";
 
-const query = window.matchMedia("(prefers-color-scheme: dark)");
+const query = typeof window === "undefined" ? null : window.matchMedia("(prefers-color-scheme: dark)");
 const subscribe = (cb: () => void) => {
-  query.addEventListener("change", cb);
-  return () => query.removeEventListener("change", cb);
+  query?.addEventListener("change", cb);
+  return () => query?.removeEventListener("change", cb);
 };
+
+export const serverScheme = { dark: false };
+const prefersDark = () => query?.matches ?? serverScheme.dark;
 
 function useScheme() {
   const mode = usePrefs((s) => s.mode);
-  const systemDark = useSyncExternalStore(subscribe, () => query.matches);
+  const systemDark = useSyncExternalStore(subscribe, prefersDark, prefersDark);
   return mode === "system" ? (systemDark ? "dark" : "light") : mode;
 }
 
@@ -53,6 +57,7 @@ export function App() {
     <ThemeProvider theme={theme}>
       <MotionConfig reducedMotion="user">
         <Global />
+        <FirstView>
         <Suspense fallback={null}>
         <motion.div key={path} {...motionPresets.page} initial={path === firstPath.current ? false : motionPresets.page.initial}>
         {project ? (
@@ -76,6 +81,7 @@ export function App() {
         )}
         </motion.div>
         </Suspense>
+        </FirstView>
         <ConsentBanner />
       </MotionConfig>
     </ThemeProvider>
