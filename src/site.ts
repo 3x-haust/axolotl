@@ -16,12 +16,14 @@ export type Page = {
   brand: Brand;
   title: Text;
   description: Text;
-  image: string;
+  image: Text;
   imageAlt: Text;
   schema: Record<string, unknown>;
 };
 
 export const projectAsset = (id: string, file: string) => `/projects/${id}/${file}`;
+
+export const pageUrl = (path: string, lang: 0 | 1) => ORIGIN + path + (lang ? "?lang=en" : "");
 
 const axolotl: Brand = {
   id: "axolotl",
@@ -52,7 +54,7 @@ export function createSite(manifests: ProjectManifest[]) {
       `아홀로틀은 매일 손이 가는 작은 프로그램을 만들어요.${projects.length ? ` 지금은 ${projects.map((p) => p.name).join(", ")}를 만들고 있어요.` : ""}`,
       `Axolotl makes small programs you reach for every day.${projects.length ? ` Now building ${projects.map((p) => p.name).join(", ")}.` : ""}`,
     ],
-    image: "/og/axolotl.png",
+    image: ["/og/axolotl.png", "/og/axolotl.png"],
     imageAlt: ["아홀로틀 로고", "The Axolotl logo"],
     schema: { "@context": "https://schema.org", ...organization },
   };
@@ -64,7 +66,7 @@ export function createSite(manifests: ProjectManifest[]) {
       "아홀로틀이 axolotl.zip에서 받는 정보, 보관 기간, 국외 이전과 분석 설정을 바꾸는 방법이에요.",
       "What Axolotl collects on axolotl.zip, how long it is kept, where it goes, and how to change your analytics choice.",
     ],
-    image: "/og/axolotl.png",
+    image: ["/og/axolotl.png", "/og/axolotl.png"],
     imageAlt: ["아홀로틀 로고", "The Axolotl logo"],
     schema: { "@context": "https://schema.org", "@type": "WebPage", url: `${ORIGIN}/privacy`, publisher: organization },
   };
@@ -85,7 +87,7 @@ export function createSite(manifests: ProjectManifest[]) {
         brand,
         title: page.title,
         description: page.description,
-        image: projectAsset(p.id, page.image),
+        image: (typeof page.image === "string" ? [page.image, page.image] : page.image).map((file) => projectAsset(p.id, file)) as Text,
         imageAlt: page.imageAlt,
         schema: { "@context": "https://schema.org", ...page.schema, url: ORIGIN + path, publisher: organization },
       });
@@ -99,14 +101,17 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 
 export function headFor(page: Page, lang: 0 | 1 = 0) {
   const { brand } = page;
-  const url = ORIGIN + page.path;
+  const url = pageUrl(page.path, lang);
   const title = esc(page.title[lang]);
   const description = esc(page.description[lang]);
-  const image = ORIGIN + page.image;
+  const image = ORIGIN + page.image[lang];
   return [
     `<title>${title}</title>`,
     `<meta name="description" content="${description}">`,
     `<link rel="canonical" href="${url}">`,
+    `<link rel="alternate" hreflang="ko" href="${pageUrl(page.path, 0)}">`,
+    `<link rel="alternate" hreflang="en" href="${pageUrl(page.path, 1)}">`,
+    `<link rel="alternate" hreflang="x-default" href="${pageUrl(page.path, 0)}">`,
     `<link rel="icon" href="${brand.icon}" type="image/svg+xml">`,
     `<link rel="icon" href="${brand.iconFallback}" type="image/png" sizes="32x32">`,
     `<link rel="apple-touch-icon" href="${brand.touchIcon}">`,

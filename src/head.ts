@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 import { site } from "./projects";
-import { ORIGIN } from "./site";
+import { ORIGIN, pageUrl } from "./site";
 import type { Lang } from "./store";
 
 function tag<T extends HTMLElement>(selector: string, make: () => T) {
@@ -38,10 +38,10 @@ export function useHead(path: string, lang: Lang) {
     meta("name", "description", page.description[i]);
     meta("property", "og:title", page.title[i]);
     meta("property", "og:description", page.description[i]);
-    meta("property", "og:url", ORIGIN + page.path);
-    meta("property", "og:image", ORIGIN + page.image);
+    meta("property", "og:url", pageUrl(page.path, i));
+    meta("property", "og:image", ORIGIN + page.image[i]);
     meta("property", "og:site_name", brand.name);
-    link('link[rel="canonical"]', "canonical", ORIGIN + page.path);
+    link('link[rel="canonical"]', "canonical", pageUrl(page.path, i));
     link('link[rel="icon"][type="image/svg+xml"]', "icon", brand.icon);
     link('link[rel="icon"][type="image/png"]', "icon", brand.iconFallback);
     link('link[rel="apple-touch-icon"]', "apple-touch-icon", brand.touchIcon);

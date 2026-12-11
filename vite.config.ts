@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 
 import type { ProjectManifest } from "./src/kit/types";
-import { ORIGIN, createSite, headFor } from "./src/site";
+import { ORIGIN, createSite, headFor, pageUrl } from "./src/site";
 
 const root = import.meta.dirname;
 const projectsDir = join(root, "projects");
@@ -62,17 +62,24 @@ function sitePlugin(): Plugin {
       const end = index.indexOf(END);
       if (start < 0 || end < 0) throw new Error("head markers missing in index.html");
       for (const page of site.pages) {
-        const html = `${index.slice(0, start + MARK.length)}\n${headFor(page)}\n${index.slice(end)}`;
-        if (!html.includes('type="module"')) throw new Error(`no app script in ${page.path}`);
         const dir = join(outDir, page.path);
         mkdirSync(dir, { recursive: true });
-        writeFileSync(join(dir, "index.html"), html);
+        for (const lang of [0, 1] as const) {
+          const html = `${index.slice(0, start + MARK.length)}\n${headFor(page, lang)}\n${index.slice(end)}`;
+          if (!html.includes('type="module"')) throw new Error(`no app script in ${page.path}`);
+          writeFileSync(join(dir, lang ? "index.en.html" : "index.html"), html.replace('<html lang="ko">', lang ? '<html lang="en">' : '<html lang="ko">'));
+        }
       }
       const today = new Date().toISOString().slice(0, 10);
       writeFileSync(
         join(outDir, "sitemap.xml"),
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${site.pages
-          .map((p) => `  <url><loc>${ORIGIN}${p.path}</loc><lastmod>${today}</lastmod></url>`)
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${site.pages
+          .flatMap((p) =>
+            ([0, 1] as const).map((lang) => {
+              const alt = ([0, 1] as const).map((l) => `<xhtml:link rel="alternate" hreflang="${l ? "en" : "ko"}" href="${pageUrl(p.path, l).replace(/&/g, "&amp;")}"/>`).join("");
+              return `  <url><loc>${pageUrl(p.path, lang)}</loc><lastmod>${today}</lastmod>${alt}</url>`;
+            }),
+          )
           .join("\n")}\n</urlset>\n`,
       );
       writeFileSync(join(outDir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);

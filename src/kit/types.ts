@@ -8,7 +8,7 @@ export type ProjectPage = {
   path: string;
   title: Text;
   description: Text;
-  image: string;
+  image: string | Text;
   imageAlt: Text;
   schema?: Record<string, unknown>;
 };
