@@ -75,8 +75,8 @@ export function ConsentBanner() {
 
 const Card = styled(motion.section)`
   position: fixed;
-  left: 20px;
-  bottom: 20px;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 100;
   display: grid;
   gap: 10px;
@@ -113,14 +113,18 @@ const Card = styled(motion.section)`
     text-decoration-color: currentColor;
   }
   @media (max-width: 640px) {
-    left: 8px;
-    right: 8px;
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
     bottom: max(8px, env(safe-area-inset-bottom));
     width: auto;
     padding: 20px 18px 16px;
     border-radius: 22px;
     p {
       font-size: 13.5px;
+    }
+    .policy {
+      margin: -12px 0;
+      padding: 12px 0;
     }
   }
 `;

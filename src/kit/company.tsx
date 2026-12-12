@@ -125,13 +125,27 @@ export function SiteFooter({
 
 const tint = (n: number) => `color-mix(in srgb, currentColor ${n}%, transparent)`;
 
+const hit = (x = 0) => `
+  position: relative;
+  z-index: 1;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: ${-x}px;
+    right: ${-x}px;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+`;
+
 const Foot = styled(motion.footer)<{ $width: number }>`
-  width: calc(100% - 64px);
+  width: calc(100% - 2 * max(32px, env(safe-area-inset-left), env(safe-area-inset-right)));
   max-width: ${(p) => p.$width}px;
-  margin: 48px auto 32px;
+  margin: 48px auto max(32px, env(safe-area-inset-bottom));
   @media (max-width: 960px) {
-    width: calc(100% - 24px);
-    margin: 32px auto 12px;
+    width: calc(100% - 2 * max(12px, env(safe-area-inset-left), env(safe-area-inset-right)));
+    margin: 32px auto max(12px, env(safe-area-inset-bottom));
   }
 `;
 
@@ -177,6 +191,11 @@ const BrandSlot = styled.div`
     display: inline-flex;
     color: inherit;
   }
+  @media (max-width: 960px) {
+    a {
+      ${hit(4)}
+    }
+  }
 `;
 
 const Line = styled.p`
@@ -214,8 +233,14 @@ const Nav = styled.nav`
   && button:hover {
     background: ${tint(11)};
   }
+  @media (max-width: 960px) {
+    && a,
+    && button {
+      ${hit()}
+    }
+  }
   @media (max-width: 640px) {
-    gap: 6px;
+    gap: 8px 6px;
     && a,
     && button {
       height: 36px;
@@ -296,6 +321,7 @@ const Bottom = styled.div`
   border-top: 1px solid ${tint(9)};
   @media (max-width: 960px) {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
     margin-top: 32px;
   }
 `;
@@ -332,6 +358,12 @@ const LegalText = styled.div`
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  @media (max-width: 960px) {
+    && a {
+      margin: -12px 0;
+      padding: 12px 0;
+    }
+  }
 `;
 
 const Policies = styled.div`
@@ -357,6 +389,11 @@ const Policies = styled.div`
   }
   @media (max-width: 960px) {
     justify-content: flex-start;
+    row-gap: 17px;
+    && a,
+    && button {
+      ${hit(8)}
+    }
   }
 `;
 

@@ -16,9 +16,9 @@ export function Header() {
 
   return (
     <Bar initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: ease }}>
-      <Link href="/" aria-label="Axolotl">
+      <Home href="/" aria-label="Axolotl">
         <Logo src={pick(lockupBlack, lockupWhite)} width={1856} height={508} alt="Axolotl" />
-      </Link>
+      </Home>
       <Nav>
         <Toggle type="button" onClick={() => setLang(lang === "ko" ? "en" : "ko")}>
           {lang === "ko" ? "EN" : "한국어"}
@@ -62,9 +62,29 @@ const Bar = styled(motion.header)`
   justify-content: space-between;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 28px 40px;
+  padding: max(28px, env(safe-area-inset-top)) max(40px, env(safe-area-inset-right)) 28px max(40px, env(safe-area-inset-left));
   @media (max-width: 900px) {
-    padding: 22px 20px;
+    padding: max(22px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 22px max(20px, env(safe-area-inset-left));
+  }
+`;
+
+const tap = `
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+`;
+
+const Home = styled(Link)`
+  @media (max-width: 900px) {
+    display: inline-flex;
+    ${tap}
   }
 `;
 
@@ -87,6 +107,12 @@ const Nav = styled.nav`
     font-size: 14.5px;
     margin-left: 6px;
   }
+  @media (max-width: 900px) {
+    gap: 0;
+    ${Pill} {
+      ${tap}
+    }
+  }
 `;
 
 
@@ -102,8 +128,15 @@ const Toggle = styled.button`
   color: ${(p) => p.theme.ink2};
   font: inherit;
   cursor: pointer;
-  &:hover {
-    color: ${(p) => p.theme.ink};
-    background: ${(p) => p.theme.line};
+  @media (hover: hover) {
+    &:hover {
+      color: ${(p) => p.theme.ink};
+      background: ${(p) => p.theme.line};
+    }
+  }
+  @media (max-width: 900px) {
+    min-width: 44px;
+    height: 44px;
+    margin: -5px -3px;
   }
 `;

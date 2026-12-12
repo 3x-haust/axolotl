@@ -68,7 +68,7 @@ const Section = styled.section`
   gap: 20px;
   padding: 56px 0 120px;
   @media (max-width: 900px) {
-    padding-top: 32px;
+    padding: 32px 0 56px;
   }
 `;
 
@@ -121,6 +121,7 @@ const Name = styled.p`
   letter-spacing: -0.03em;
   @media (max-width: 900px) {
     margin-top: 20px;
+    line-height: 1.15;
   }
 `;
 

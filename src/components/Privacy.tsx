@@ -159,7 +159,7 @@ export function Privacy() {
 }
 
 const Page = styled.main`
-  width: calc(100% - 80px);
+  width: calc(100% - 2 * max(40px, env(safe-area-inset-left), env(safe-area-inset-right)));
   max-width: 720px;
   margin: 0 auto;
   padding: 72px 0 48px;
@@ -220,7 +220,7 @@ const Page = styled.main`
     cursor: pointer;
   }
   @media (max-width: 900px) {
-    width: calc(100% - 40px);
+    width: calc(100% - 2 * max(20px, env(safe-area-inset-left), env(safe-area-inset-right)));
     padding-top: 48px;
   }
 `;
