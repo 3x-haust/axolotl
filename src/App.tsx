@@ -110,8 +110,8 @@ const Global = createGlobalStyle`
 const Main = styled.main`
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 max(40px, env(safe-area-inset-right)) 0 max(40px, env(safe-area-inset-left));
   @media (max-width: 900px) {
-    padding: 0 20px;
+    padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
   }
 `;
