@@ -6,7 +6,7 @@ The site holds the company page and mounts one page set per product. The foundat
 
 Every page uses these.
 
-- `fonts`: `text`, `display` and `mono`. System fonts only, no web fonts.
+- `fonts`: `text`, `display` and `mono`. System fonts for the company pages. A product page may self-host one display face (see below).
 - `radius`: `sm` 8, `md` 14, `lg` 20, `xl` 28, `pill` 999.
 - `breakpoints`: `phone` 640, `tablet` 960, `desktop` 1180.
 - `ease`: `[0.22, 1, 0.36, 1]`, one curve for all motion.
@@ -62,8 +62,8 @@ React, styled-components and motion come from this site. Each project keeps its 
 
 Each product page looks like its own product, not a copy of another one (Ondra is built like its canvas, Presto like its vault). Only the footer and the consent dialog are shared.
 
-Pages must not share a template. The default every agent falls into is: off-white page, bold sans headline on the left, grey paragraph, pill buttons, an illustration on the right. Don't. Each page picks its own answer on every axis below and no two products pick the same set:
-- Typeface: system families only, but different ones: `ui-sans-serif`/SF, `ui-serif` (New York), `ui-rounded` (SF Rounded), `ui-monospace` (SF Mono).
+Pages must not share a template. The default every agent falls into is: off-white page, bold sans headline on the left or centred, grey paragraph, pill buttons, an illustration on the right, two buttons of equal weight. Don't. Each page picks its own answer on every axis below and no two products pick the same set:
+- Typeface: the biggest AI tell is an unchosen default gothic (system sans, Pretendard, Noto Sans KR, Inter) set huge, heavy and tight. Each product chooses one display face for its headline and keeps body text in the system face. No two products share a display face. Self-host it from the product's `public/fonts/` as a subset woff2, open licence only (OFL), with `font-display: swap`. Build it with `site/scripts/font.sh` + `font.env` (copy from Orbit): it subsets to every character in `src/` and `project.json`. Never subset to a hand-kept glyph list: a copy edit then falls back to another font mid-word and the weights look mixed. Rerun it after every copy change. Taken: OMD Galmuri11 (pixel), Mimikyu IBM Plex Sans KR, GitDB Black Han Sans, tavi none (system SF Rounded), Orbit Do Hyeon, Wallpaper Hahmlet.
 - Page colour: light paper, white, near-black, or the product's own colour filling the page.
 - Layout: full-bleed media, type-only, document/editorial grid, an app surface that is the page.
 - Signature: one interaction only this product would have (Orbit's ring opens where you click; tavi types itself).
