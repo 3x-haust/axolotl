@@ -12,7 +12,7 @@ import { FirstView } from "./handover";
 import { useHead } from "./head";
 import { projectAt } from "./projects";
 import { ProjectView } from "./ProjectView";
-import { useRoute } from "./router";
+import { ScrollRestoration, useRoute } from "./router";
 import { usePrefs } from "./store";
 import { dark, light } from "./design/axolotl";
 import { motionPresets } from "./design/foundation";
@@ -70,6 +70,7 @@ export function App() {
           <Home />
         )}
         </motion.div>
+        <ScrollRestoration />
         </Suspense>
         </FirstView>
         <ConsentBanner />

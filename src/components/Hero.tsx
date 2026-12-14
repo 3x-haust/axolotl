@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styled from "styled-components";
 
-import symbol from "../assets/symbol-white.png";
+import symbol from "../assets/symbol-small.webp";
 import { breakpoints } from "../design/foundation";
 import { usePrefs } from "../store";
 import { Arrow } from "./Arrow";

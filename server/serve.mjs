@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
-import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 
 const args = process.argv.slice(2);
 let dir = "dist";
@@ -36,7 +35,6 @@ const types = {
   ".pdf": "application/pdf",
 };
 const text = new Set([".html", ".js", ".css", ".json", ".svg", ".xml", ".txt"]);
-const packed = new Map();
 
 const headers = {
   "X-Content-Type-Options": "nosniff",
@@ -70,16 +68,12 @@ function send(req, res, file, status = 200) {
   const accept = String(req.headers["accept-encoding"] || "");
   const encoding = text.has(ext) ? (accept.includes("br") ? "br" : accept.includes("gzip") ? "gzip" : "") : "";
   res.statusCode = status;
-  if (encoding) {
-    const key = `${encoding}:${file}`;
-    if (!packed.has(key)) {
-      const raw = readFileSync(file);
-      packed.set(key, encoding === "br" ? brotliCompressSync(raw, { params: { [constants.BROTLI_PARAM_QUALITY]: 11 } }) : gzipSync(raw, { level: 9 }));
-    }
-    const body = packed.get(key);
+  const packed = file + (encoding === "br" ? ".br" : ".gz");
+  if (encoding && existsSync(packed)) {
     res.setHeader("Content-Encoding", encoding);
-    res.setHeader("Content-Length", body.length);
-    res.end(req.method === "HEAD" ? undefined : body);
+    res.setHeader("Content-Length", statSync(packed).size);
+    if (req.method === "HEAD") res.end();
+    else createReadStream(packed).pipe(res);
     return;
   }
   const size = statSync(file).size;
