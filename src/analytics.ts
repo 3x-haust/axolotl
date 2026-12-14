@@ -2,9 +2,9 @@ import type { PostHog } from "posthog-js";
 
 import { useConsent } from "./kit/consent";
 import { projectAt } from "./projects";
+import config from "./posthog.json";
 
-const KEY = "phc_trC3zL55yPCdtqnrnAvX5fHV6aPt9iQJaNCvyFCkpFac";
-const HOST = "https://us.i.posthog.com";
+const { key: KEY, host: HOST } = config;
 
 let client: Promise<PostHog | null> | null = null;
 

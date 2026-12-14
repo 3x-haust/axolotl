@@ -12,7 +12,7 @@ const text = {
     title: "사이트 사용 분석을 허용할까요?",
     body: [
       "사이트를 고치는 데 쓰려고, 어디를 눌렀고 어디까지 내려 봤는지를 PostHog(미국)로 보내요. 다시 온 방문인지 알 수 있게 쿠키를 하나 저장하고, 기록은 1년 동안 보관돼요.",
-      "입력한 글자나 화면 녹화는 보내지 않아요. 거부해도 사이트는 똑같이 쓸 수 있고, 그때는 쿠키 없이 방문 수만 세요. 바닥글의 「분석 설정」에서 언제든 바꿀 수 있어요.",
+      "방문 분석에는 입력한 글자나 화면 녹화를 보내지 않아요. 문의 전송은 별도로 동의해요. 거부해도 사이트는 똑같이 쓸 수 있고, 그때는 쿠키 없이 방문 수만 세요. 바닥글의 「분석 설정」에서 언제든 바꿀 수 있어요.",
     ],
     policy: "개인정보처리방침",
     deny: "거부",
@@ -22,7 +22,7 @@ const text = {
     title: "Allow usage analytics?",
     body: [
       "To improve this site, we send what you click and how far you scroll to PostHog (US). We store one cookie to tell repeat visits apart, and keep the records for 1 year.",
-      "We never send what you type or record your screen. If you decline, the site works the same and we only count visits, without cookies. You can change this any time under “Analytics settings” in the footer.",
+      "Analytics excludes typed text and screen recordings. The inquiry form asks separately for consent. If you decline, the site works the same and we only count visits, without cookies. You can change this any time under “Analytics settings” in the footer.",
     ],
     policy: "Privacy policy",
     deny: "Decline",

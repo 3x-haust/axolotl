@@ -3,6 +3,8 @@ import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 
+import { contact } from "./contact.mjs";
+
 const args = process.argv.slice(2);
 let dir = "dist";
 let listen = `tcp://0.0.0.0:${process.env.PORT || 3000}`;
@@ -101,6 +103,7 @@ function send(req, res, file, status = 200) {
 }
 
 createServer((req, res) => {
+  if (req.url === "/api/contact") return contact(req, res);
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.statusCode = 405;
     res.end();
