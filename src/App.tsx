@@ -1,12 +1,12 @@
 import { MotionConfig, motion } from "motion/react";
 import { Suspense, useEffect, useRef, useSyncExternalStore } from "react";
-import styled, { ThemeProvider, createGlobalStyle } from "styled-components";
+import { ThemeProvider, createGlobalStyle } from "styled-components";
 
 import { Footer } from "./components/Footer";
 import { ConsentBanner } from "./components/Consent";
 import { Header } from "./components/Header";
 import { Privacy } from "./components/Privacy";
-import { Work } from "./components/Work";
+import { Home } from "./components/Home";
 import { trackClicks, trackPage } from "./analytics";
 import { FirstView } from "./handover";
 import { useHead } from "./head";
@@ -67,13 +67,7 @@ export function App() {
             <Footer />
           </>
         ) : (
-          <>
-            <Header />
-            <Main>
-              <Work />
-            </Main>
-            <Footer />
-          </>
+          <Home />
         )}
         </motion.div>
         </Suspense>
@@ -105,13 +99,4 @@ const Global = createGlobalStyle`
   img { display: block; max-width: 100%; height: auto; }
   ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-`;
-
-const Main = styled.main`
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 max(40px, env(safe-area-inset-right)) 0 max(40px, env(safe-area-inset-left));
-  @media (max-width: 900px) {
-    padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
-  }
 `;

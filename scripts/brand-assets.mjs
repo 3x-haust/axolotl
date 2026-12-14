@@ -23,7 +23,6 @@ writeFileSync(
 rmSync(tmp, { recursive: true });
 
 const font = `-apple-system, BlinkMacSystemFont, "SF Pro Display", "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif`;
-const mono = `ui-monospace, "SF Mono", Menlo, monospace`;
 const base = `*{margin:0;box-sizing:border-box}html,body{width:100%;height:100%}body{font-family:${font};-webkit-font-smoothing:antialiased}`;
 
 const jobs = [
@@ -34,13 +33,13 @@ const jobs = [
     "og/axolotl.png",
     1200,
     630,
-    `<body style="background:#f4f4f1;position:relative;overflow:hidden;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between">
-      <img src="${asset("src/assets/symbol-black.png")}" style="position:absolute;right:-60px;top:40px;width:620px;opacity:.07;transform:rotate(-8deg)">
-      <img src="${asset("src/assets/lockup-black.png")}" style="height:72px;width:auto;align-self:flex-start">
-      <div>
-        <p style="font-size:62px;font-weight:700;letter-spacing:-0.03em;line-height:1.18;color:#141517">매일 손이 가는<br>작은 프로그램을 만들어요.</p>
-        <p style="margin-top:28px;font:500 24px ${mono};color:#74767c">axolotl.zip</p>
+    `<body style="background:#101113;color:#f7f7f4;font-family:'Helvetica Neue',Arial,sans-serif;padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between">
+      <img src="${asset("public/waves/3.webp")}" style="position:absolute;right:20px;top:0;width:630px">
+      <div style="display:flex;align-items:center;gap:12px;font-size:29px;font-weight:700;letter-spacing:-.055em">
+        <img src="${asset("src/assets/symbol-white.png")}" width="44">AXOLOTL
       </div>
+      <p style="font-size:160px;font-weight:600;letter-spacing:-.063em;line-height:.86;margin-left:-.055em">Make<br>Waves.</p>
+      <p style="font-size:25px">axolotl.zip</p>
     </body>`,
   ],
 ];

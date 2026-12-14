@@ -4,7 +4,7 @@ import styled from "styled-components";
 
 import { ease } from "../design/foundation";
 import { useConsent } from "../kit/consent";
-import { Link } from "../router";
+import { Link, useRoute } from "../router";
 import { usePrefs } from "../store";
 
 const text = {
@@ -32,7 +32,8 @@ const text = {
 
 export function ConsentBanner() {
   const lang = usePrefs((s) => s.lang);
-  const { choice, open, decide } = useConsent();
+  const { choice, open, decide, reopen } = useConsent();
+  const home = useRoute(s => s.path === "/");
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setReady(true), 1200);
@@ -40,6 +41,29 @@ export function ConsentBanner() {
   }, []);
   const t = text[lang];
   const show = open || (ready && choice === null && navigator.doNotTrack !== "1");
+  const actions = (
+    <Buttons>
+      <button type="button" onClick={() => decide("denied")} aria-pressed={choice === "denied"}>
+        {t.deny}
+      </button>
+      <button type="button" onClick={() => decide("granted")} aria-pressed={choice === "granted"}>
+        {t.allow}
+      </button>
+    </Buttons>
+  );
+
+  if (home && show && !open) {
+    return (
+      <Summary id="consent-summary" role="dialog" aria-labelledby="consent-question"
+        initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45, ease }}>
+        <div>
+          <strong id="consent-question">{t.title}</strong>
+          <button type="button" onClick={reopen}>{lang === "ko" ? "분석 쿠키 자세히 보기" : "About analytics cookies"}</button>
+        </div>
+        {actions}
+      </Summary>
+    );
+  }
 
   return (
     <AnimatePresence>
@@ -59,14 +83,7 @@ export function ConsentBanner() {
           <Link className="policy" href="/privacy">
             {t.policy}
           </Link>
-          <Buttons>
-            <button type="button" onClick={() => decide("denied")} aria-pressed={choice === "denied"}>
-              {t.deny}
-            </button>
-            <button type="button" onClick={() => decide("granted")} aria-pressed={choice === "granted"}>
-              {t.allow}
-            </button>
-          </Buttons>
+          {actions}
         </Card>
       )}
     </AnimatePresence>
@@ -75,6 +92,8 @@ export function ConsentBanner() {
 
 const Card = styled(motion.section)`
   position: fixed;
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
   left: max(20px, env(safe-area-inset-left));
   bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 100;
@@ -149,5 +168,38 @@ const Buttons = styled.div`
   }
   button:active {
     transform: scale(0.98);
+  }
+`;
+
+const Summary = styled(motion.section)`
+  position: fixed;
+  z-index: 100;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  inset-inline: 0;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: fit-content;
+  max-width: calc(100% - 1rem);
+  border-radius: 1rem;
+  padding: .75rem .875rem .75rem 1.25rem;
+  background: #222326;
+  color: #f7f7f4;
+  border: 1px solid rgb(255 255 255 / .18);
+  font-size: .875rem;
+  strong { display: block; font-weight: 550; }
+  > div:first-child button {
+    background: none; border: none; padding: 0; cursor: pointer;
+    color: #bfc0c4; text-decoration: underline; text-underline-offset: .2em; font-size: .82rem;
+  }
+  ${Buttons} { margin: 0; }
+  ${Buttons} button { min-width: 5rem; border-radius: .6rem; }
+  @media (max-width: 1100px) {
+    bottom: max(.5rem, env(safe-area-inset-bottom));
+    padding: .5rem .625rem .5rem .875rem;
+    gap: .7rem; font-size: .8rem;
+    ${Buttons} button { min-width: 3.75rem; font-size: .82rem; }
   }
 `;

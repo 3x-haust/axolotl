@@ -48,14 +48,14 @@ export function createSite(manifests: ProjectManifest[]) {
   const projects = [...manifests].sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name));
   const home: Page = {
     path: "/",
-    brand: axolotl,
-    title: ["Axolotl · 아홀로틀", "Axolotl"],
+    brand: { ...axolotl, name: "AXOLOTL", color: { light: "#101113", dark: "#101113" } },
+    title: ["AXOLOTL · 아홀로틀 크리에이티브 에이전시", "AXOLOTL · Creative Agency"],
     description: [
-      `아홀로틀은 매일 손이 가는 작은 프로그램을 만들어요.${projects.length ? ` 지금은 ${projects.map((p) => p.name).join(", ")}를 만들고 있어요.` : ""}`,
-      `Axolotl makes small programs you reach for every day.${projects.length ? ` Now building ${projects.map((p) => p.name).join(", ")}.` : ""}`,
+      "Make Waves. 아이디어를 현실로 만드는 크리에이티브 에이전시. AXOLOTL의 작업과 서비스를 살펴보고 프로젝트를 문의해 보세요.",
+      "Make Waves. AXOLOTL is a creative agency turning ideas into experiences through strategy, design, and development. Explore our work and start a project.",
     ],
     image: ["/og/axolotl.png", "/og/axolotl.png"],
-    imageAlt: ["아홀로틀 로고", "The Axolotl logo"],
+    imageAlt: ["AXOLOTL의 은빛 물결 조형물과 Make Waves.", "AXOLOTL · Make Waves. A liquid silver sculpture."],
     schema: { "@context": "https://schema.org", ...organization },
   };
   const privacy: Page = {
@@ -67,7 +67,7 @@ export function createSite(manifests: ProjectManifest[]) {
       "What Axolotl collects on axolotl.zip, how long it is kept, where it goes, and how to change your analytics choice.",
     ],
     image: ["/og/axolotl.png", "/og/axolotl.png"],
-    imageAlt: ["아홀로틀 로고", "The Axolotl logo"],
+    imageAlt: home.imageAlt,
     schema: { "@context": "https://schema.org", "@type": "WebPage", url: `${ORIGIN}/privacy`, publisher: organization },
   };
   const pages: Page[] = [home, privacy];
