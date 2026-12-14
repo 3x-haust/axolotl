@@ -11,7 +11,7 @@ const copy: Record<"ko" | "en", { title: string; lead: string; effective: string
   ko: {
     title: "개인정보처리방침",
     lead: "아홀로틀(Axolotl)이 axolotl.zip에서 어떤 정보를 왜 받고, 얼마나 두고, 어디로 보내는지 적었어요. Presto 앱은 아무 정보도 보내지 않아요.",
-    effective: "시행일 2026년 12월 11일",
+    effective: "시행일 2026년 12월 14일",
     settings: "분석 설정 바꾸기",
     sections: [
       {
@@ -19,27 +19,29 @@ const copy: Record<"ko" | "en", { title: string; lead: string; effective: string
         body: [
           "누구에게나(동의와 관계없이) 받는 것: 본 페이지 주소, 들어온 곳(리퍼러와 링크의 utm 태그), 브라우저·운영체제·기기 종류, 화면 크기, 페이지를 어디까지 내려 봤는지, 다운로드·GitHub 링크를 누른 일, 소개 영상을 소리 켜고 재생한 일. 쿠키나 브라우저 저장소를 쓰지 않고, 개인을 알아볼 수 없는 숫자로만 세요.",
           "「분석 허용」을 고른 분에게서 더 받는 것: 누른 버튼·링크와 화면 속 위치(히트맵), IP 주소로 짐작한 대략적인 지역(나라·도시), 다시 온 방문을 구분하는 무작위 ID(쿠키와 브라우저 저장소에 저장).",
-          "받지 않는 것: 이름, 이메일, 입력한 글자, 화면 녹화. IP 주소는 저장하지 않아요.",
+          "방문 분석에는 이름, 이메일, 입력한 글자와 화면 녹화를 포함하지 않아요. IP 주소는 저장하지 않아요.",
+          "프로젝트 문의는 방문 분석과 별개예요. 수집·이용과 국외 이전에 각각 동의하고 문의를 보내면 이름 또는 회사명, 답장 받을 이메일, 프로젝트 종류와 개요, 희망 일정, 입력한 경우에만 예산과 참고 링크를 받아요. 동의 내역과 제출 시각도 함께 기록해요. 입력하거나 복사만 하면 보내지 않아요.",
         ],
       },
       {
         title: "2. 쓰는 곳",
-        body: ["사이트에서 헷갈리는 곳을 찾아 고치고, 다운로드가 얼마나 되는지 보는 데만 써요. 광고나 다른 회사에 파는 데 쓰지 않아요."],
+        body: ["방문 기록은 사이트를 개선하고 다운로드 수를 확인하는 데 써요. 문의 정보는 내용을 검토하고 답장하는 데만 써요. 광고나 다른 회사에 파는 데 쓰지 않아요."],
       },
       {
         title: "3. 보관 기간",
-        body: ["받은 날부터 1년이 지나면 자동으로 지워져요."],
+        body: ["방문 기록과 문의 정보는 받은 날부터 1년간 보관해요."],
       },
       {
         title: "4. 국외 이전",
         body: [
           [
-            "받는 곳: PostHog, Inc. (미국)",
-            "보내는 때와 방법: 사이트를 볼 때 암호화된 연결(HTTPS)로",
-            "보내는 정보: 1번에 적은 항목",
+            "받는 곳: PostHog, Inc. (미국) · privacy@posthog.com",
+            "보내는 때와 방법: 방문 기록은 사이트 이용 시, 문의 정보는 문의 제출 시 암호화된 연결(HTTPS)로 보내요.",
+            "보내는 정보와 목적: 1번의 방문 기록은 사이트 분석에 쓰고, 문의 정보는 답변을 위해 보관해요.",
             "보관 기간: 1년",
           ],
-          "보내고 싶지 않으면 분석을 거부하세요. 브라우저의 「추적 안 함(Do Not Track)」을 켜면 방문 수도 보내지 않아요.",
+          "방문 분석 허용 여부는 문의 전송에 영향을 주지 않아요. 브라우저의 「추적 안 함(Do Not Track)」을 켜면 방문 수도 보내지 않아요.",
+          `문의 정보 수집·이용이나 국외 이전을 거부할 수 있어요. 동의하지 않으면 웹 양식으로는 보낼 수 없지만 ${company.email}로 직접 문의할 수 있어요.`,
         ],
       },
       {
@@ -67,7 +69,7 @@ const copy: Record<"ko" | "en", { title: string; lead: string; effective: string
   en: {
     title: "Privacy policy",
     lead: "What Axolotl (아홀로틀) collects on axolotl.zip, why, for how long, and where it goes. The Presto app sends nothing.",
-    effective: "Effective December 11, 2026",
+    effective: "Effective December 14, 2026",
     settings: "Change analytics settings",
     sections: [
       {
@@ -75,27 +77,29 @@ const copy: Record<"ko" | "en", { title: string; lead: string; effective: string
         body: [
           "From everyone, with or without consent: the page you view, where you came from (referrer and the link's utm tags), browser, OS and device type, screen size, how far down the page you scroll, clicks on download and GitHub links, and playing the intro film with sound. No cookies or browser storage. These are counts that can't identify you.",
           "Also, only if you choose “Allow”: which buttons and links you click and where they are on screen (heatmaps), your rough location (country and city, guessed from your IP address), and a random ID that tells repeat visits apart, kept in a cookie and browser storage.",
-          "Never: your name, email, anything you type, or screen recordings. We don't store IP addresses.",
+          "Analytics excludes your name, email, typed text and screen recordings. We don't store IP addresses.",
+          "Only when you agree separately to collection and transfer and send an inquiry, we receive your name or company, email, project types, overview, timeline and any budget or links you provide. We record your consent and the submission time. Typing or copying sends nothing.",
         ],
       },
       {
         title: "2. Why",
-        body: ["Only to find what's confusing on the site and to count downloads. We don't use it for ads or sell it."],
+        body: ["We use analytics to improve the site and count downloads. We use inquiry details only to review and answer your request. We don't use it for ads or sell it."],
       },
       {
         title: "3. How long",
-        body: ["Data is deleted automatically 1 year after we receive it."],
+        body: ["We keep analytics and inquiry data for one year from receipt."],
       },
       {
         title: "4. Transfer outside Korea",
         body: [
           [
-            "Recipient: PostHog, Inc. (United States)",
-            "When and how: while you browse, over an encrypted connection (HTTPS)",
-            "What: the items in section 1",
+            "Recipient: PostHog, Inc. (United States) · privacy@posthog.com",
+            "When and how: analytics as you browse and inquiries when you submit, over HTTPS",
+            "Data and purpose: the visit data in section 1 for analytics and the inquiry data for storage so we can respond",
             "Kept for: 1 year",
           ],
-          "To stop this, decline analytics. With your browser's Do Not Track turned on, we don't send visit counts either.",
+          "Your analytics choice does not affect inquiry submission. With your browser's Do Not Track turned on, we don't send visit counts either.",
+          `You may decline collection or transfer. If you do, the form cannot send your inquiry. You can email ${company.email} directly.`,
         ],
       },
       {
