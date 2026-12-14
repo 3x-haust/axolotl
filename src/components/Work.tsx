@@ -1,175 +1,77 @@
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
 import styled from "styled-components";
 
-import type { ProjectManifest } from "../kit/types";
+import { breakpoints, radius } from "../design/foundation";
 import { projectAsset, projects } from "../projects";
 import { Link } from "../router";
 import { usePrefs } from "../store";
-import { Label, Pill, Reveal, useCopy, usePick } from "./ui";
+import { Reveal, usePick } from "./ui";
 
-const MotionLink = motion.create(Link);
+const credits: Record<string, string> = {
+  presto: "Product · App design & development",
+  ondra: "AI · App design & development",
+  orbit: "Product · macOS development",
+  tavi: "Product · macOS development",
+  wallpaper: "Product · macOS development",
+  "oh-my-design": "AI · Design tools",
+  mimikyu: "AI · Design tools",
+  gitdb: "Data · Library development",
+};
 
 export function Work() {
-  const t = useCopy();
-  return (
-    <Section id="work" aria-labelledby="work-title">
-      <Label id="work-title">{t.work.label}</Label>
-      {projects.map((p, i) => (
-        <Reveal key={p.id} delay={i * 0.06}>
-          <ProjectCard project={p} />
-        </Reveal>
-      ))}
-    </Section>
-  );
-}
-
-function ProjectCard({ project: p }: { project: ProjectManifest }) {
-  const t = useCopy();
+  const i = usePrefs(s => s.lang === "ko" ? 0 : 1);
   const pick = usePick();
-  const i = usePrefs((s) => (s.lang === "ko" ? 0 : 1));
-  const card = useRef<HTMLAnchorElement>(null);
-  const { scrollYProgress } = useScroll({ target: card, offset: ["start end", "end start"] });
-  const shotY = useTransform(scrollYProgress, [0, 1], [60, -40]);
-  const { shot } = p.card;
   return (
-    <Card ref={card} href={p.mount} $stage={p.card.stage} whileHover={{ y: -4 }} transition={{ type: "spring", stiffness: 300, damping: 26 }}>
-      <Text>
-        <App>
-          <img src={projectAsset(p.id, p.icon.svg)} alt="" />
-        </App>
-        <Name>{p.name}</Name>
-        <Line>
-          <span>{p.card.line[i]}</span> {p.card.rest[i]}
-        </Line>
-        <Status>
-          <i />
-          {p.card.status[i]}
-        </Status>
-        <Go as="span">{t.work.more}</Go>
-      </Text>
-      <Shot aria-hidden="true">
-        <motion.img
-          src={projectAsset(p.id, pick(shot.light, shot.dark))}
-          width={shot.width}
-          height={shot.height}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          style={{ y: shotY }}
-        />
-      </Shot>
-    </Card>
+    <section id="work" className="section" tabIndex={-1} aria-labelledby="work-title">
+      <h2 id="work-title">Works</h2>
+      <Grid>
+        {projects.map(({ id, name, mount, card }) => (
+          <Reveal key={id}>
+            <Link href={mount}>
+              <Stage $background={card.stage && pick(card.stage.light, card.stage.dark)}>
+                <img src={projectAsset(id, pick(card.shot.light, card.shot.dark))} loading="lazy"
+                  width={card.shot.width} height={card.shot.height} alt="" decoding="async" />
+              </Stage>
+              <h3>{name}</h3>
+              {credits[id] && <small>{credits[id]} · 2026</small>}
+              <p>{card.line[i]} {card.rest[i]}</p>
+            </Link>
+          </Reveal>
+        ))}
+      </Grid>
+    </section>
   );
 }
 
-const Section = styled.section`
+const Grid = styled.div`
   display: grid;
-  gap: 20px;
-  padding: 56px 0 120px;
-  @media (max-width: 900px) {
-    padding: 32px 0 56px;
+  margin-top: 4vw;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 4.5rem 2.2vw;
+  a { display: block; }
+  a h3 {
+    margin: 1.5rem 0 .4rem; font: 550 clamp(1.6rem, 2.5vw, 3.4rem)/1.1 var(--display);
+    letter-spacing: -.05em;
+  }
+  a small { color: color-mix(in srgb, ${p => p.theme.ink2} 76%, currentColor); font-weight: 400; }
+  p { max-width: 35em; margin-top: .8rem; letter-spacing: -.02em; }
+  @media (prefers-reduced-motion: no-preference) {
+    img { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+    a:hover img { transform: translateY(-3%) scale(1.03); }
+  }
+  @media (max-width: ${breakpoints.tablet}px) {
+    grid-template-columns: 1fr; gap: 3rem; margin-top: 2.5rem;
   }
 `;
 
-const Card = styled(MotionLink)<{ $stage?: { light: string; dark: string } }>`
-  display: grid;
-  grid-template-columns: minmax(300px, 0.75fr) minmax(0, 1.25fr);
-  min-height: 560px;
-  border-radius: 28px;
-  background: ${(p) => p.$stage?.[p.theme.scheme] ?? p.theme.stage};
+const Stage = styled.div<{ $background?: string }>`
+  aspect-ratio: 1.55;
   overflow: hidden;
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-`;
-
-const Text = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 48px;
-  @media (max-width: 900px) {
-    padding: 32px 24px 8px;
-  }
-`;
-
-const App = styled.span`
+  background: ${p => p.$background ?? p.theme.stage};
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  margin-bottom: auto;
-  border-radius: 22.5%;
-  background: ${(p) => p.theme.tile};
-  box-shadow: inset 0 0 0 1px ${(p) => p.theme.line}, 0 14px 30px -14px rgb(16 60 40 / 0.45);
   img {
-    width: 56%;
-  }
-  @media (max-width: 900px) {
-    margin-bottom: 0;
-  }
-`;
-
-const Name = styled.p`
-  margin-top: 32px;
-  font-family: ${(p) => p.theme.display};
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  @media (max-width: 900px) {
-    margin-top: 20px;
-    line-height: 1.15;
+    width: 84%;
+    border-radius: ${radius.sm}px;
+    box-shadow: 0 1rem 2.2rem -.85rem rgb(10 15 28 / .32);
   }
 `;
-
-const Line = styled.p`
-  max-width: 20em;
-  font-size: 18px;
-  color: ${(p) => p.theme.ink2};
-  span {
-    color: ${(p) => p.theme.ink};
-  }
-`;
-
-const Status = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-  color: ${(p) => p.theme.ink2};
-  i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: ${(p) => p.theme.ok};
-  }
-`;
-
-const Go = styled(Pill)`
-  margin-top: 14px;
-`;
-
-const Shot = styled.div`
-  position: relative;
-  img {
-    position: absolute;
-    left: 0;
-    top: 40px;
-    width: 128%;
-    max-width: none;
-    border-radius: 12px;
-    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.12), 0 40px 80px -30px rgb(20 30 60 / 0.5);
-  }
-  @media (max-width: 900px) {
-    aspect-ratio: 1.25;
-    img {
-      left: 24px;
-      top: 16px;
-      width: 150%;
-    }
-  }
-`;
-

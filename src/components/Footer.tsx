@@ -7,10 +7,11 @@ import { projects } from "../projects";
 import { Link } from "../router";
 import { mountPath } from "../site";
 import { usePrefs } from "../store";
-import { usePick } from "./ui";
+import { useCopy, usePick } from "./ui";
 
-export function Footer() {
-  const lang = usePrefs((s) => s.lang);
+export function Footer({ home = false }: { home?: boolean }) {
+  const { lang, mode, cycleMode } = usePrefs();
+  const t = useCopy();
   const i = lang === "ko" ? 0 : 1;
   const pick = usePick();
   return (
@@ -19,11 +20,12 @@ export function Footer() {
         lang={lang}
         width={1200}
         brand={
-          <Link href="/" aria-label="Axolotl">
+          <Link href={home ? "#home" : "/"} aria-label="Axolotl">
             <Logo src={pick(logoBlack, logoWhite)} width={1256} height={314} alt="Axolotl" />
           </Link>
         }
-        line={i === 0 ? "매일 손이 가는 작은 프로그램을 만들어요." : "We make small programs you reach for every day."}
+        line="Make Waves."
+        aside={home && <button type="button" onClick={cycleMode}>{i === 0 ? "화면 " : "Theme "}{t.mode[mode]}</button>}
         nav={projects.flatMap((p) => [
           <Link key={p.id} href={p.mount}>
             {p.name}
