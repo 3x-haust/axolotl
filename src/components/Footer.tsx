@@ -21,7 +21,7 @@ export function Footer({ home = false }: { home?: boolean }) {
         width={1200}
         brand={
           <Link href={home ? "#home" : "/"} aria-label="Axolotl">
-            <Logo src={pick(logoBlack, logoWhite)} width={1256} height={314} alt="Axolotl" />
+            <Logo loading="lazy" decoding="async" src={pick(logoBlack, logoWhite)} width={1256} height={314} alt="Axolotl" />
           </Link>
         }
         line="Make Waves."

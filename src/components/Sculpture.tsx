@@ -92,7 +92,9 @@ export function Sculpture() {
 
   return (
     <div className="sculpture" data-ready={ready}>
-      <img src="/waves/3.webp" alt="" width="1720" height="1720" fetchPriority="high" />
+      <img src="/waves/3.webp" alt="" width="1720" height="1720" fetchPriority="high"
+        srcSet={import.meta.env.PROD ? "/waves/3-480.webp 480w, /waves/3-800.webp 800w, /waves/3-1200.webp 1200w, /waves/3.webp 1720w" : undefined}
+        sizes="(max-width: 800px) 90vw, min(52vw, 960px)" decoding="async" />
       <canvas ref={canvas} aria-hidden="true" />
     </div>
   );

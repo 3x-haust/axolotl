@@ -1,3 +1,5 @@
+import { useInView } from "motion/react";
+import { useRef } from "react";
 import styled from "styled-components";
 
 import { breakpoints, radius } from "../design/foundation";
@@ -17,6 +19,19 @@ const credits: Record<string, string> = {
   gitdb: "Data · Library development",
 };
 
+function CardImage({ src, width, height }: { src: string; width: number; height: number }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const near = useInView(ref, { once: true, margin: "360px 0px" });
+  const responsive = near && import.meta.env.PROD && src.endsWith(".webp");
+  const base = src.slice(0, -5);
+  return (
+    <img ref={ref} loading="lazy" decoding="async" fetchPriority="low" width={width} height={height} alt=""
+      srcSet={responsive ? `${base}-640.webp 640w, ${base}-1080.webp 1080w, ${base}-1600.webp 1600w, ${src} 2160w` : undefined}
+      sizes="(max-width: 960px) 76vw, min(37vw, 720px)" src={near ? src : undefined}
+      data-card-src={import.meta.env.SSR ? src : undefined} />
+  );
+}
+
 export function Work() {
   const i = usePrefs(s => s.lang === "ko" ? 0 : 1);
   const pick = usePick();
@@ -28,8 +43,8 @@ export function Work() {
           <Reveal key={id}>
             <Link href={mount}>
               <Stage $background={card.stage && pick(card.stage.light, card.stage.dark)}>
-                <img src={projectAsset(id, pick(card.shot.light, card.shot.dark))} loading="lazy"
-                  width={card.shot.width} height={card.shot.height} alt="" decoding="async" />
+                <CardImage src={projectAsset(id, pick(card.shot.light, card.shot.dark))}
+                  width={card.shot.width} height={card.shot.height} />
               </Stage>
               <h3>{name}</h3>
               {credits[id] && <small>{credits[id]} · 2026</small>}

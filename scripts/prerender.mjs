@@ -65,7 +65,7 @@ for (const { path, project: id } of pages) {
       '<div id="root"></div>',
       ...[...variants].map(([markup, keys]) => `<script type="text/x-prerender" data-keys="${keys.join(" ")}">${markup}</script>`),
       `<script>${place}</script>`,
-      `<noscript>${fallback}</noscript>`,
+      `<noscript>${fallback.replaceAll("data-card-src=", "src=")}</noscript>`,
     ].join("\n");
     const html = page
       .replace("</head>", `${preload.join("\n")}${preload.length ? "\n" : ""}<script>${pick}</script>\n</head>`)
